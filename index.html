@@ -1,0 +1,2606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muska Pink </title>
+
+        <!-- Icono de la pestaña (Favicon) -->
+    <link rel="icon" href="Images/logo.png" type="image/png">
+    
+    <script>
+    // Equipo de gama baja / ahorro de datos → versión liviana (sin animaciones pesadas)
+    (function () {
+        try {
+            var c = navigator.connection || {};
+            var poco = (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+                       (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+                       c.saveData === true || /(^|-)2g$/.test(c.effectiveType || "");
+            if (poco) document.documentElement.classList.add("low-end");
+        } catch (e) {}
+    })();
+    </script>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces...&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces...&display=swap"></noscript>
+
+</head>
+<body>
+
+<!-- ============ BANNER PROMO (solo lunes/martes) ============ -->
+    <div class="promo-banner" id="promoBanner" style="display:none">
+        <div class="promo-track">
+            <span class="promo-text">🍹 ¡Hoy 2x1 en cócteles! · 🍹 ¡Hoy 2x1 en cócteles! · 🍹 ¡Hoy 2x1 en cócteles! · 🍹 ¡Hoy 2x1 en cócteles! ·&nbsp;</span>
+            <span class="promo-text" aria-hidden="true">🍹 ¡Hoy 2x1 en cócteles! · 🍹 ¡Hoy 2x1 en cócteles! · 🍹 ¡Hoy 2x1 en cócteles! · 🍹 ¡Hoy 2x1 en cócteles! ·&nbsp;</span>
+        </div>
+        <button class="promo-close" id="promoCloseBtn" aria-label="Cerrar aviso"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+
+    <!-- ============ TOAST de confirmación ============ -->
+    <div class="toast" id="toast">
+        <img id="toastImg" src="" alt="">
+        <div class="toast-info">
+            <span id="toastName"></span>
+            <span class="toast-sub"><i class="fa-solid fa-check"></i> agregado a tu pedido</span>
+        </div>
+    </div>
+
+    <!-- ============ BOTÓN FLOTANTE CARRITO ============ -->
+    <button class="cart-fab" id="cartFab" aria-label="Ver pedido">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="cart-fab-badge" id="cartFabBadge" style="display:none">0</span>
+    </button>
+
+    <!-- ============ BOTÓN FLOTANTE MESERO ============ -->
+    <div class="waiter-fab-wrap" id="waiterFabWrap">
+        <!-- Etiqueta animada "Llama al mesero" -->
+        <div class="waiter-fab-label" id="waiterFabLabel">
+            <span class="waiter-fab-label-text"><i class="fa-solid fa-bell-concierge"></i> ¿Necesitas ayuda? Llámanos</span>
+            <span class="waiter-fab-label-arrow"></span>
+        </div>
+        <button class="waiter-fab" id="waiterFab" aria-label="Llamar al mesero">
+            <i class="fa-solid fa-bell-concierge"></i>
+        </button>
+    </div>
+
+    <!-- ============ BOTÓN FLOTANTE MIS PEDIDOS ============ -->
+    <button class="myorders-fab" id="myOrdersFab" aria-label="Ver y editar mis pedidos">
+        <i class="fa-solid fa-receipt"></i>
+        <span class="myorders-fab-badge" id="myOrdersFabBadge" style="display:none">0</span>
+    </button>
+
+    <!-- ============ TOAST GENÉRICO (edición de pedido, etc.) ============ -->
+    <div class="generic-toast" id="genericToast"><i class="fa-solid fa-bell" id="genericToastIcon"></i><span id="genericToastMsg"></span></div>
+
+    <!-- ============ MODAL LLAMAR MESERO ============ -->
+    <div class="modal-overlay" id="waiterModal">
+        <div class="modal-content waiter-modal-content">
+            <button class="back-btn" id="closeWaiterBtn">Volver al menú</button>
+            <div class="waiter-modal-body">
+                <div class="waiter-icon-big"><i class="fa-solid fa-bell-concierge"></i></div>
+                <h2 class="waiter-title">¿En qué te podemos ayudar?</h2>
+                <p class="waiter-sub">Elige el motivo y tu mesero llegará en un momento</p>
+                <div class="waiter-reasons">
+                    <button class="waiter-reason-btn" data-reason="Quiero empacar para llevar"><i class="fa-solid fa-box"></i></i> Empacar para llevar</button>
+                    <button class="waiter-reason-btn" data-reason="Necesito ayuda para hacer mi pedido"><i class="fa-solid fa-hand"></i> Ayuda para pedir</button>
+                    <button class="waiter-reason-btn" data-reason="Necesito la cuenta"><i class="fa-solid fa-credit-card"></i> Quiero la cuenta</button>
+                    <button class="waiter-reason-btn" data-reason="Tengo un problema con mi pedido"><i class="fa-solid fa-triangle-exclamation"></i> Problema con mi pedido</button>
+                    <button class="waiter-reason-btn" data-reason="Necesito cubiertos o servilletas"><i class="fa-solid fa-utensils"></i> Cubiertos / servilletas</button>
+                    <button class="waiter-reason-btn" data-reason="Otro motivo"><i class="fa-solid fa-comment-dots"></i> Otro motivo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ MODAL CONFIRMACIÓN MESERO ============ -->
+    <div class="modal-overlay" id="waiterConfirmModal">
+        <div class="modal-content success-content">
+            <div class="success-icon animate__animated animate__bounceIn"><i class="fa-solid fa-bell-concierge"></i></div>
+            <h3 class="success-title animate__animated animate__fadeInUp">¡Mesero en camino!</h3>
+            <p class="animate__animated animate__fadeInUp" style="animation-delay:0.1s">Tu mesero fue notificado y llegará en un momento a la <strong id="waiterConfirmMesa"></strong>.</p>
+            <p style="color:#d4af37; font-size:13px; margin-top:8px;" id="waiterConfirmReason"></p>
+            <button class="order-btn" id="waiterConfirmClose" style="margin-top:24px">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- ============ MODAL BIENVENIDA / OCASIÓN ESPECIAL ============ -->
+    <div class="modal-overlay bienvenida-overlay" id="bienvenidaModal">
+        <div class="bienvenida-wrapper">
+
+            <!-- PASO 1: Selección de ocasión -->
+            <div class="bienvenida-step" id="bvStep1">
+                <div class="bv-header">
+                    <div class="bv-logo">muska</div>
+                    <!-- o con imagen: <div class="bv-logo"><img src="Images/LogoMuska.webp" alt="Muska"></div> -->
+                    <h2 class="bv-title">¡Bienvenido! 🎉</h2>
+                    <p class="bv-sub">¿Estás celebrando algo especial hoy?</p>
+                </div>
+                <div class="bv-ocasiones">
+                    <button class="bv-ocasion-btn" data-ocasion="🎂 Cumpleaños">
+                        <span class="bv-ocasion-emoji">🎂</span>
+                        <span class="bv-ocasion-label">Cumpleaños</span>
+                    </button>
+                    <button class="bv-ocasion-btn" data-ocasion="🎓 Grado">
+                        <span class="bv-ocasion-emoji">🎓</span>
+                        <span class="bv-ocasion-label">Grado</span>
+                    </button>
+                    <button class="bv-ocasion-btn" data-ocasion="💍 Aniversario">
+                        <span class="bv-ocasion-emoji">💍</span>
+                        <span class="bv-ocasion-label">Aniversario</span>
+                    </button>
+                    <!-- <button class="bv-ocasion-btn" data-ocasion="💼 Reunión de negocios">
+                        <span class="bv-ocasion-emoji">💼</span>
+                        <span class="bv-ocasion-label">Negocios</span>
+                    </button>
+                    <button class="bv-ocasion-btn" data-ocasion="💑 Cita romántica">
+                        <span class="bv-ocasion-emoji">💑</span>
+                        <span class="bv-ocasion-label">Cita</span>
+                    </button>
+                    <button class="bv-ocasion-btn" data-ocasion="🎊 Otra celebración">
+                        <span class="bv-ocasion-emoji">🎊</span>
+                        <span class="bv-ocasion-label">Otra</span>
+                    </button> -->
+                </div>
+                <button class="bv-skip-btn" id="bvSkipBtn">No, es una visita normal →</button>
+            </div>
+
+            <!-- PASO 2: Obsequio de la casa -->
+            <div class="bienvenida-step" id="bvStep2" style="display:none">
+                <div class="bv-obsequio-header">
+                    <div class="bv-confetti">🎉✨🎂✨🎉</div>
+                    <h2 class="bv-title">¡Felicitaciones! 🥳</h2>
+                    <p class="bv-ocasion-elegida" id="bvOcasionElegida"></p>
+                    <p class="bv-regalo-txt">La casa te obsequia con cariño:</p>
+                </div>
+
+                <div class="bv-regalo-cards">
+                    <div class="bv-regalo-card" style="min-width:100%;">
+                        <div class="bv-model-wrap">
+                            <img class="menu-img" src="Images/Postre_Cumple.webp" alt="Postre de la casa" loading="lazy" decoding="async">
+                        </div>
+                        <div class="bv-regalo-info">
+                            <div class="bv-regalo-nombre">Postre Sorpresa</div>
+                            <div class="bv-regalo-desc">Personalizado para tu ocasión especial por nuestro chef.</div>
+                            <div class="bv-regalo-gratis">🎁 De obsequio</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bv-mensaje-section">
+                    <label class="bv-mensaje-label">✍️ ¿Qué quieres que el chef escriba en el plato?</label>
+                    <div class="bv-mensaje-opciones" id="bvMensajeOpciones">
+                        <button type="button" class="bv-mensaje-opcion-btn" data-msg="Feliz cumple">Feliz cumple</button>
+                        <button type="button" class="bv-mensaje-opcion-btn" data-msg="Feliz día">Feliz día</button>
+                        <button type="button" class="bv-mensaje-opcion-btn" data-msg="Feliz grado">Feliz grado</button>
+                        <button type="button" class="bv-mensaje-opcion-btn" data-msg="Feliz aniversario">Feliz aniversario</button>
+                        <button type="button" class="bv-mensaje-opcion-btn" data-msg="Te amo">Te amo</button>
+                        <button type="button" class="bv-mensaje-opcion-btn" data-msg="¿Quieres ser mi novia?">¿Quieres ser mi novia?</button>
+                        <button type="button" class="bv-mensaje-opcion-btn" data-msg="__otro__">Otro</button>
+                    </div>
+                    <textarea id="bvMensajeInput" class="bv-mensaje-input" maxlength="15" placeholder="Máx. 15 caracteres" style="display:none"></textarea>
+                </div>
+
+                <button class="bv-continuar-btn" id="bvStep2ContinuarBtn">Continuar →</button>
+            </div>
+
+            <!-- PASO 3: Oferta de sangría (ya no es gratis, se compra) -->
+            <div class="bienvenida-step" id="bvStep3" style="display:none">
+                <div class="bv-obsequio-header">
+                    <div class="bv-confetti">🥂✨🍷✨🥂</div>
+                    <h2 class="bv-title">¡Para brindar! 🥂</h2>
+                    <p class="bv-regalo-txt">En esta fecha tan especial, ¿deseas comenzar con una sangría?</p>
+                </div>
+
+                <div class="bv-regalo-cards">
+                    <div class="bv-regalo-card" style="min-width:100%;">
+                        <div class="bv-model-wrap">
+                            <img class="menu-img" src="Images/Sangria_Blanco_Helado.webp" alt="Sangría de vino blanco con helado de limón" loading="lazy" decoding="async">
+                        </div>
+                        <div class="bv-regalo-info">
+                            <div class="bv-regalo-nombre">Sangría de la Casa</div>
+                            <div class="bv-regalo-desc">Base de vino, vodka, cordial de eucalipto y sprite, con slide de manzana fresca, fresa y limón. Preparada al momento, solo para ti.</div>
+                            <div class="bv-regalo-gratis" id="bvSangriaPrecio" style="background:var(--rosa-oscuro);">$110.000</div>                        </div>
+                    </div>
+                </div>
+
+                <div class="bv-sangria-botones">
+                    <button class="bv-continuar-btn" id="bvSangriaSiBtn">Sí, quiero 🍷</button>
+                    <button class="bv-skip-btn" id="bvSangriaNoBtn">No, gracias →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ MODAL POSTRE DE CIERRE ============ -->
+    <div class="modal-overlay" id="postreModal">
+        <div class="modal-content postre-modal-content">
+            <div class="postre-modal-header">
+                <div class="postre-emoji" id="postreEmoji">🍰</div>
+                <h2 class="postre-title" id="postreTitulo">¿Cerramos con algo dulce?</h2>
+                <p class="postre-sub" id="postreSubtitulo">Nuestros postres estrella para el final perfecto</p>
+            </div>
+            <div class="postre-opciones" id="postreOpciones">
+                <div class="postre-card" data-name="Torta de Chocolate" data-price="$14.000" data-pricenum="14000" data-poster="Images/Torta_Chocolate.webp" data-categoria="postres">
+                    <div class="postre-model-wrap">
+                        <img class="menu-img" src="Images/Torta_Chocolate.webp" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <div class="postre-card-info">
+                        <div class="postre-card-nombre">Torta de Chocolate</div>
+                        <div class="postre-card-desc">Intensa y húmeda, acompañada de helado</div>
+                        <div class="postre-card-precio">$14.000</div>
+                    </div>
+                    <button class="postre-elegir-btn">Agregar</button>
+                </div>
+                <div class="postre-card" data-name="Stracciatella" data-price="$8.000" data-pricenum="8000" data-poster="Images/G_Straciatella.webp" data-categoria="gelatos">
+                    <div class="postre-model-wrap">
+                        <img class="menu-img" src="Images/G_Straciatella.webp" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <div class="postre-card-info">
+                        <div class="postre-card-nombre">Gelato Stracciatella</div>
+                        <div class="postre-card-desc">Clásico de vainilla con virutas de chocolate</div>
+                        <div class="postre-card-precio">$8.000</div>
+                    </div>
+                    <button class="postre-elegir-btn">Agregar</button>
+                </div>
+                <div class="postre-card" data-name="Striacciatella" data-price="$18.000" data-pricenum="18000" data-poster="Images/CRP_Stracciatella.webp" data-categoria="crepes">
+                    <div class="postre-model-wrap">
+                        <img class="menu-img" src="Images/CRP_Stracciatella.webp" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <div class="postre-card-info">
+                        <div class="postre-card-nombre">Crepe Striacciatella</div>
+                        <div class="postre-card-desc">Gelato Stracciatella con trozos de torta y ganache</div>
+                        <div class="postre-card-precio">$18.000</div>
+                    </div>
+                    <button class="postre-elegir-btn">Agregar</button>
+                </div>
+            </div>
+
+            <!-- Platos fuertes — se muestra solo si el pedido es puramente de bebidas -->
+            <div class="postre-opciones" id="saladoOpciones" style="display:none">
+                <div class="postre-card" data-name="Baby beef" data-price="$49.000" data-pricenum="49000" data-poster="Images/PF_Baby_Beef.webp" data-categoria="parrilla">
+                    <div class="postre-model-wrap">
+                        <img class="menu-img" src="Images/PF_Baby_Beef.webp" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <div class="postre-card-info">
+                        <div class="postre-card-nombre">Baby beef</div>
+                        <div class="postre-card-desc">Corte jugoso a la parrilla, uno de los favoritos de la casa</div>
+                        <div class="postre-card-precio">$49.000</div>
+                    </div>
+                    <button class="postre-elegir-btn salado-elegir-btn">Agregar</button>
+                </div>
+                <div class="postre-card" data-name="Pasta con camarones" data-price="$42.000" data-pricenum="42000" data-poster="Images/PF_Pasta_Camarones.webp" data-categoria="pastas">
+                    <div class="postre-model-wrap">
+                        <img class="menu-img" src="Images/PF_Pasta_Camarones.webp" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <div class="postre-card-info">
+                        <div class="postre-card-nombre">Pasta con camarones</div>
+                        <div class="postre-card-desc">Cremosa y generosa, uno de los platos más pedidos</div>
+                        <div class="postre-card-precio">$42.000</div>
+                    </div>
+                    <button class="postre-elegir-btn salado-elegir-btn">Agregar</button>
+                </div>
+                <div class="postre-card" data-name="Chuleta Muska" data-price="$34.000" data-pricenum="34000" data-poster="Images/PF_Chuleta_Muska.webp" data-categoria="de-autor">
+                    <div class="postre-model-wrap">
+                        <img class="menu-img" src="Images/PF_Chuleta_Muska.webp" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <div class="postre-card-info">
+                        <div class="postre-card-nombre">Chuleta Muska</div>
+                        <div class="postre-card-desc">Nuestra receta de autor, ideal para compartir</div>
+                        <div class="postre-card-precio">$34.000</div>
+                    </div>
+                    <button class="postre-elegir-btn salado-elegir-btn">Agregar</button>
+                </div>
+            </div>
+
+                        <!-- Cócteles — se muestra solo si el pedido es puramente postre/dulce -->
+            <div class="postre-opciones" id="bebidaOpciones" style="display:none">
+                <div class="postre-card" data-name="Muska Pink" data-price="$30.000" data-pricenum="30000" data-poster="Images/C_Muska_Pink.webp" data-categoria="cocteles">
+                    <div class="postre-model-wrap">
+                        <img class="menu-img" src="Images/C_Muska_Pink.webp" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <div class="postre-card-info">
+                        <div class="postre-card-nombre">Muska Pink</div>
+                        <div class="postre-card-desc">Nuestro cóctel insignia, el favorito de la casa</div>
+                        <div class="postre-card-precio">$30.000</div>
+                    </div>
+                    <button class="postre-elegir-btn bebida-elegir-btn">Agregar</button>
+                </div>
+                <div class="postre-card" data-name="Coral" data-price="$33.000" data-pricenum="33000" data-poster="Images/C_Coral.webp" data-categoria="cocteles">
+                    <div class="postre-model-wrap">
+                        <img class="menu-img" src="Images/C_Coral.webp" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <div class="postre-card-info">
+                        <div class="postre-card-nombre">Coral</div>
+                        <div class="postre-card-desc">Fresco y colorido, perfecto para brindar</div>
+                        <div class="postre-card-precio">$33.000</div>
+                    </div>
+                    <button class="postre-elegir-btn bebida-elegir-btn">Agregar</button>
+                </div>
+                <div class="postre-card" data-name="French 75" data-price="$30.000" data-pricenum="30000" data-poster="Images/C_French_75.webp" data-categoria="cocteles">
+                    <div class="postre-model-wrap">
+                        <img class="menu-img" src="Images/C_French_75.webp" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <div class="postre-card-info">
+                        <div class="postre-card-nombre">French 75</div>
+                        <div class="postre-card-desc">Elegante y burbujeante, ideal para celebrar</div>
+                        <div class="postre-card-precio">$30.000</div>
+                    </div>
+                    <button class="postre-elegir-btn bebida-elegir-btn">Agregar</button>
+                </div>
+            </div>
+
+            <button class="postre-saltar-btn" id="postreSaltarBtn">No gracias, confirmar sin postre</button>
+        </div>
+    </div>
+
+    <div class="phone-frame">
+
+        <!-- NAV -->
+        <nav class="top-nav">
+            <div class="brand">
+                <div class="brand-text">
+                    <span class="brand-name">muska</span>
+                    <span class="brand-sub">Pink</span>
+                </div>
+            </div>
+            <!-- BANNER MESA -->
+            <div class="mesa-banner" id="mesaBanner" style="display:none">
+                <span class="mesa-icon"><i class="fa-solid fa-utensils"></i></span>
+                <span id="mesaLabel">Mesa —</span>
+            </div>
+            <div class="nav-buttons">
+                <!-- <button class="nav-btn active" data-view="view-menu">Menú</button> -->
+                <!-- <button class="nav-btn" data-view="view-hotspot">Vista 360° / Hotspot</button>-->
+            </div>
+        </nav>
+
+        <!-- ============ VISTA MENÚ ============ -->
+        <section class="view active" id="view-menu">
+            <div class="menu-container">
+                <!-- PLATO MÁS PEDIDO DEL DÍA -->
+                <div class="plato-dia-banner" id="platoDiaBanner" style="display:none">
+                    <div class="plato-dia-badge">🔥 Más pedido hoy</div>
+                    <div class="plato-dia-info">
+                        <img class="plato-dia-img" id="platoDiaImg" src="" alt="" loading="eager" fetchpriority="high" decoding="async">
+                        <div class="plato-dia-text">
+                            <div class="plato-dia-nombre" id="platoDiaNombre">—</div>
+                            <div class="plato-dia-veces" id="platoDiaVeces"></div>
+                        </div>
+                    </div>
+                    <button class="plato-dia-btn" id="platoDiaLoQuieroBtn">¡Lo quiero!</button>
+                </div>
+
+                <header class="menu-header animate__animated animate__fadeInDown">
+                    <h1 class="restaurant-name">Carta</h1>
+                    <p class="restaurant-sub">Un rincón dulce donde los crepes se envuelven en sabores irresistibles y los gelatos son la frescura perfecta para cada antojo.<br>Toca cualquier plato con el ícono <span class="ar-tag">360° AR</span> para verlo en 3D y en tu mesa</p>
+                </header>
+
+                <!-- ============ FILTROS DE CATEGORÍA ============ -->
+                <div class="menu-filters">
+                    <div class="filter-groups" id="filterGroups">
+                        <button class="filter-group-btn active" data-group="todos">Todo</button>
+                        <button class="filter-group-btn" data-group="comida"><i class="fa-solid fa-utensils"></i> Comida</button>
+                        <button class="filter-group-btn" data-group="postres"><i class="fa-solid fa-cake-candles"></i> Postres</button>
+                        <button class="filter-group-btn" data-group="bebidas"><i class="fa-solid fa-mug-saucer"></i> Bebidas</button>
+                    </div>
+                    <div class="filter-chips-scroll" id="filterChipsScroll">
+                        <button class="filter-chip active" data-categoria="todos">Todos</button>
+                        <button class="filter-chip" data-group="comida" data-categoria="entradas"><i class="fa-solid fa-utensils"></i> Entradas</button>
+                        <button class="filter-chip" data-group="comida"    data-categoria="platos-fuertes"><i class="fa-solid fa-drumstick-bite"></i> Platos fuertes</button>
+                        <button class="filter-chip" data-group="comida"    data-categoria="pastas"><i class="fa-solid fa-bowl-food"></i> Pastas</button>
+                        <button class="filter-chip" data-group="comida"    data-categoria="parrilla"><i class="fa-solid fa-fire"></i> Parrilla</button>
+                        <button class="filter-chip" data-group="comida"    data-categoria="de-autor"><i class="fa-solid fa-star"></i> De autor</button>
+                        <button class="filter-chip" data-group="comida"    data-categoria="tablas"><i class="fa-solid fa-cheese"></i> Tablas</button>
+                        <button class="filter-chip" data-group="comida"    data-categoria="hamburguesas"><i class="fa-solid fa-burger"></i> Hamburguesas</button>
+                        <button class="filter-chip" data-group="comida"    data-categoria="ensaladas"><i class="fa-solid fa-leaf"></i> Ensaladas</button>
+                        <button class="filter-chip" data-group="postres"   data-categoria="postres"><i class="fa-solid fa-cake-candles"></i> Postres</button>
+                        <button class="filter-chip" data-group="postres"   data-categoria="gelatos"><i class="fa-solid fa-ice-cream"></i> Gelatos</button>
+                        <button class="filter-chip" data-group="postres"   data-categoria="copas-helado"><i class="fa-solid fa-bowl-food"></i> Copas de helado</button>
+                        <button class="filter-chip" data-group="postres"   data-categoria="crepes"><i class="fa-solid fa-cookie"></i> Crepes dulces</button>
+                        <button class="filter-chip" data-group="postres"   data-categoria="mini-wafles"><i class="fa-solid fa-border-all"></i> Mini wafles</button>
+                        <button class="filter-chip" data-group="bebidas"   data-categoria="bebidas"><i class="fa-solid fa-mug-saucer"></i> Bebidas</button>
+                        <button class="filter-chip" data-group="bebidas" data-categoria="sodas"><i class="fa-solid fa-bottle-water"></i> Sodas</button>
+                        <button class="filter-chip" data-group="bebidas" data-categoria="cervezas"><i class="fa-solid fa-beer-mug-empty"></i> Cervezas</button>
+                        <button class="filter-chip" data-group="bebidas" data-categoria="bebidas-calientes"><i class="fa-solid fa-mug-hot"></i> Bebidas calientes</button>
+                        <button class="filter-chip" data-group="comida" data-categoria="infantil"><i class="fa-solid fa-child"></i> Menú infantil</button>
+                        <button class="filter-chip" data-group="bebidas"   data-categoria="cocteles"><i class="fa-solid fa-martini-glass-citrus"></i> Cócteles</button>
+                        <button class="filter-chip" data-group="bebidas"   data-categoria="sangrias"><i class="fa-solid fa-wine-glass"></i> Sangrías</button>
+                        <button class="filter-chip" data-group="bebidas"   data-categoria="licores"><i class="fa-solid fa-whiskey-glass"></i> Licores nacionales</button>
+                    </div>
+                </div>
+
+                <main class="menu-grid" id="menuGrid">
+
+                    <!-- Plato 1 -->
+                     <!-- ============ ENTRADAS (carta real) — 4 items ============ -->
+                    <div data-categoria="entradas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.05s"
+                        data-poster="Images/E_Chicharron.webp"
+                        data-name="Chicharrón BBQ"
+                        data-price="$18.000"
+                        data-story="Deliciosos y crocantes trozos de chicharrón bañados en salsa BBQ con arepa.">
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/E_Chicharron.webp" alt="Chicharrón BBQ" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Chicharrón BBQ</h3>
+                            <p class="price">$18.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="entradas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.1s"
+                        data-poster="Images/E_Queso_Asado.webp"
+                        data-name="Queso asado"
+                        data-price="$15.000"
+                        data-story="Cacerola con queso asado y salsa de frutos rojos.">
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/E_Queso_Asado.webp" alt="Queso asado" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Queso asado</h3>
+                            <p class="price">$15.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="entradas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.2s"
+                        data-poster="Images/E_Tacos.webp"
+                        data-name="Tacos Muska"
+                        data-price="$20.000"
+                        data-story="3 tortillas de maíz con rellenos del chef: pollo con champiñones, carne mexicana con guacamole, y trozos de chicharrón acevichado, cebolla y pimientos.">
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/E_Tacos.webp" alt="Tacos Muska" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Tacos Muska</h3>
+                            <p class="price">$20.000</p>
+                        </div>
+                    </div>
+                                        <!-- ============ PLATOS FUERTES (carta real) — 12 items ============ -->
+
+                    <div data-categoria="platos-fuertes" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.05s"
+                        data-poster="Images/PF_Solomito_Demiglace.webp"
+                         data-name="Crepe Solomito demiglace"
+                         data-price="$36.000"
+                         data-story="Rico y delicioso crepe con solomito, bañado en salsa demiglace, incorporando así una imperdible experiencia de sabores para el comensal.">
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/PF_Solomito_Demiglace.webp" alt="Crepe Solomito demiglace" loading="eager" fetchpriority="high" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Crepe Solomito demiglace</h3>
+                            <p class="price">$36.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="platos-fuertes" class="menu-card border-gold open-3d coming-soon animate__animated animate__fadeInUp"
+                         style="animation-delay:0.1s"
+                         data-name="Solomito con champiñones"
+                         data-price="$39.000"
+                         data-variant-label="Término de cocción"
+                         data-variant-options='[{"label":"Término azul","price":39000},{"label":"Término medio","price":39000},{"label":"Término ¾","price":39000},{"label":"Bien asado","price":39000}]'
+                         data-con-ensalada="si"
+                         data-story="Tierno y jugoso solomito de res salteado con champiñones. Bañado en rica salsa que resalta los sabores de la cocina local y francesa. Mix de mezclum, brotes de temporada.">
+
+                        <div class="coming-soon-placeholder">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>Muska Pink</span>
+                        </div>
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="" alt="Solomito con champiñones" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Solomito con champiñones</h3>
+                            <p class="price">$39.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="platos-fuertes" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.15s"
+                         data-poster="Images/CP_Punta_Anca_Cerdo.webp"
+                         data-name="Crepe de punta de anca de cerdo"
+                         data-price="$31.000"
+                         data-story="Marinado corte de punta de anca de cerdo al grill, acompañado de una esponjosa crepa con queso y vinagre balsámico. Mizuna verde y brotes de temporada.">
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/CP_Punta_Anca_Cerdo.webp" alt="Crepe de punta de anca de cerdo" loading="eager" fetchpriority="high" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Crepe de punta de anca de cerdo</h3>
+                            <p class="price">$31.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="platos-fuertes" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.2s"
+                         data-poster="Images/PF_Pollo_Curry.webp"
+                         data-name="Crepes de pollo al curry"
+                         data-price="$31.000"
+                         data-story="Relleno de tiernos dados de pollo especiado y nuestra cremosa salsa curry, dándole así un toque de la cocina local e incorporando sabores del sur de la India. Decorado con hojas verdes y brotes de temporada (comestibles).">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/PF_Pollo_Curry.webp" alt="Crepes de pollo al curry" loading="eager" fetchpriority="high" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Crepes de pollo al curry</h3>
+                            <p class="price">$31.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="platos-fuertes" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.25s"
+                         data-model="Model/PF_Crepe_Pollo_Champi.glb"
+                         data-poster="Images/PF_Crepe_Pollo_Champi.webp"
+                         data-name="Crepes de pollo y champiñones"
+                         data-price="$31.000"
+                         data-story="Pollo y champiñones salteados en finas hierbas, bañado y gratinado en salsa bechamel, queso mozzarella y parmesano. Ligeramente rayado con reducción de balsámico y decorado con frescos y delicados brotes de temporada.">
+                        <span class="ar-badge">360° AR</span>
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/PF_Crepe_Pollo_Champi.webp" alt="Crepes de pollo y champiñones" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Crepes de pollo y champiñones</h3>
+                            <p class="price">$31.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="platos-fuertes" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.3s"
+                         data-poster="Images/PF_Crepe_Pollo_Queso.webp"
+                         data-name="Crepe de pollo con queso"
+                         data-price="$29.000"
+                         data-story="Julianas de pollo en salsa de quesos y crema de leche al orégano. Gratinado con queso mozzarella y parmesano.">
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/PF_Crepe_Pollo_Queso.webp" alt="Crepe de pollo con queso" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Crepe de pollo con queso</h3>
+                            <p class="price">$29.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="platos-fuertes" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.35s"
+                         data-poster="Images/PF_Camarones_Curry.webp"
+                         data-name="Crepe de camarones al curry"
+                         data-price="$36.000"
+                         data-story="Exquisito salteado de camarones en mantequilla y hierbas finas, impregnados de nuestra salsa curry, formando así un sabor suavemente intenso. Decorado con flores y brotes comestibles.">
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/PF_Camarones_Curry.webp" alt="Crepe de camarones al curry" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Crepe de camarones al curry</h3>
+                            <p class="price">$36.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="platos-fuertes" class="menu-card border-gold open-3d coming-soon animate__animated animate__fadeInUp"
+                         style="animation-delay:0.4s"
+                         data-name="Crepe de camarones en leche de coco y piña"
+                         data-price="$38.000"
+                         data-story="Frescos y crujientes camarones salteados en vino blanco y mantequilla, incorporados en nuestra salsa a base de leche de coco y trocitos de piña.">
+
+                        
+                        <div class="coming-soon-placeholder">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>Muska Pink</span>
+                        </div>
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="" alt="Crepe de camarones en leche de coco y piña" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Crepe de camarones en leche de coco y piña</h3>
+                            <p class="price">$38.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="platos-fuertes" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.45s"
+                         data-model="Model/CRP_Poncho_Carriel.glb"
+                         data-poster="Images/CRP_Poncho_Carriel.webp"
+                         data-name="Poncho y carriel"
+                         data-price="$31.000"
+                         data-story="Sabores tradicionales de carne mechada en hogao, puré de plátano maduro, pico de gallo, aguacate y sour cream.">
+                        <span class="ar-badge">360° AR</span>
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/CRP_Poncho_Carriel.webp" alt="Poncho y carriel" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Poncho y carriel</h3>
+                            <p class="price">$31.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="platos-fuertes" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.5s"
+                         data-poster="Images/CRP_Maicitos_Rancheros.webp"
+                         data-name="Maicitos rancheros con tocineta y queso"
+                         data-price="$29.000"
+                         data-story="Tiernos y suculentos maicitos inflados al vapor, tocineta tostada al sartén. Mezclados en deliciosa salsa bechamel, crema de leche y queso parmesano.">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/CRP_Maicitos_Rancheros.webp" alt="Maicitos rancheros con tocineta y queso" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Maicitos rancheros con tocineta y queso</h3>
+                            <p class="price">$29.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="platos-fuertes" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.55s"
+                         data-poster="Images/PF_Tomate_Pesto.webp"
+                         data-name="Tomate y pesto (vegetariano)"
+                         data-price="$29.000"
+                         data-story="Disfruta de apetitosas y especiadas rodajas de tomate al horno que, en una mezcla de queso y salsa pesto, hacen que nuestra crepa sea la preferida de quienes aman la comida vegetariana.">
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/PF_Tomate_Pesto.webp" alt="Tomate y pesto (vegetariano)" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Tomate y pesto (vegetariano)</h3>
+                            <p class="price">$29.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="platos-fuertes" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.6s"
+                         data-poster="Images/CRP_Jamon_Queso.webp"
+                         data-name="Crepe de jamón y queso"
+                         data-price="$18.900"
+                         data-story="Idílica combinación de sabores entre jamón de pavo y queso, que hacen que su textura y cremosidad sean un deleite para el comensal.">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/CRP_Jamon_Queso.webp" alt="Crepe de jamón y queso" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Crepe de jamón y queso</h3>
+                            <p class="price">$18.900</p>
+                        </div>
+                    </div>
+                    
+                    <!-- MENÚ INFANTIL -->
+                    <div data-categoria="infantil" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                    data-poster="Images/PF_Menu_Infantil.webp"  data-name="Menú infantil" data-price="$30.000" data-story="Julianas de pollo apanado con papas a la francesa.">
+                        
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/PF_Menu_Infantil.webp" alt="Menú infantil" loading="lazy" decoding="async">
+                        </div>
+                        
+                        <div class="card-info">
+                            <h3>Menú infantil</h3>
+                            <p class="price">$30.000</p>
+                        </div>
+                    </div>
+
+                    <!-- ============ PASTAS (carta real) — 4 items ============ -->
+
+                    <div data-categoria="pastas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.05s"
+                         data-model="Model/PF_Pasta_Bolognesa.glb"
+                         data-poster="Images/PF_Pasta_Bolognesa.webp"
+                         data-name="Pasta a la bolognesa"
+                         data-price="$34.000"
+                         data-story="Pasta larga al punto cubierta con 200 gr de carne boloñesa preparada con carne de res, cerdo y ternera, cebolla, zanahoria, apio, tomate y albahaca, aceite de oliva y especias.">
+                        <span class="ar-badge">360° AR</span>
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/PF_Pasta_Bolognesa.webp" alt="Pasta a la bolognesa" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Pasta a la bolognesa</h3>
+                            <p class="price">$34.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="pastas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.1s"
+                         data-poster="Images/PF_Pasta_Camarones.webp"
+                         data-name="Pasta con camarones"
+                         data-price="$42.000"
+                         data-story="Pasta al punto con 200 gr de camarón, bañados en salsa de coco de la casa.">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/PF_Pasta_Camarones.webp" alt="Pasta con camarones" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Pasta con camarones</h3>
+                            <p class="price">$42.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="pastas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.15s"
+                         data-model="Model/PF_Pasta_Tocineta.glb"
+                         data-poster="Images/PF_Pasta_Tocineta.webp"
+                         data-name="Pasta con tocineta"
+                         data-price="$36.000"
+                         data-story="Pasta al punto recubierta con 150 gr de trozos de tocineta ahumada, crema de leche y queso parmesano.">
+                        <span class="ar-badge">360° AR</span>
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/PF_Pasta_Tocineta.webp" alt="Pasta con tocineta" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Pasta con tocineta</h3>
+                            <p class="price">$36.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="pastas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.2s"
+                         data-poster="Images/PF_Pasta_Pesto.webp"
+                         data-name="Pasta al pesto"
+                         data-price="$36.000"
+                         data-story="Pasta al punto cubierta con salsa pesto preparada a partir de albahaca fresca, nueces, queso parmesano, ajo y aceite de oliva extra virgen.">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/PF_Pasta_Pesto.webp" alt="Pasta al pesto" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Pasta al pesto</h3>
+                            <p class="price">$36.000</p>
+                        </div>
+                    </div>
+
+                    <!-- ============ PARRILLA (carta real) — 6 items ============ -->
+
+                    <div data-categoria="parrilla" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.05s"
+                         data-model="Model/PF_Baby_Beef.glb"
+                         data-poster="Images/PF_Baby_Beef.webp"
+                         data-name="Baby Beef"
+                         data-price="$39.000"
+                         data-variant-label="Término de cocción"
+                         data-variant-options='[{"label":"Término azul","price":39000},{"label":"Término medio","price":39000},{"label":"Término ¾","price":39000},{"label":"Bien asado","price":39000}]'
+                         data-con-ensalada="si"
+                         data-story="Corte de 300 gr de solomito preparado con una reducción de vino tinto sal y pimienta  servido con papas al vapor y salsa de la casa  y una ensalada de lechuga fresca, tomate cherry y puerro caramelizado con vinagreta de la casa.">
+                        <span class="ar-badge">360° AR</span>
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/PF_Baby_Beef.webp" alt="Baby beef" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Baby beef</h3>
+                            <p class="price">$49.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="parrilla" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.1s"
+                         data-poster="Images/PF_Pollo_Grill.webp"
+                         data-name="Pollo al grill"
+                         data-price="$41.000"
+                         data-papas="casco,cocida,francesa"
+                         data-story="Filete de pechuga de 300 gr preparado a la plancha, recubierto con chimichurri, papas al vapor con salsa de la casa y una ensalada de lechuga fresca, tomate cherry y puerro caramelizado con vinagreta.">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/PF_Pollo_Grill.webp" alt="Pollo al grill" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Pollo al grill</h3>
+                            <p class="price">$41.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="parrilla" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.15s"
+                         data-model="Model/PF_Punta_Anca.glb"
+                         data-poster="Images/PF_Punta_Anca.webp"
+                         data-name="Punta de anca de cerdo"
+                         data-price="$39.000"
+                         data-papas="casco,cocida,francesa"
+                         data-con-ensalada="si"
+                         data-story="300 gr de punta de anca de cerdo marinado en vino blanco, servido con papa al vapor con salsa de la casa y una ensalada de lechuga fresca, tomate cherry y puerro caramelizado con vinagreta.">
+                        <span class="ar-badge">360° AR</span>
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/PF_Punta_Anca.webp" alt="Punta de anca de cerdo" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Punta de anca de cerdo</h3>
+                            <p class="price">$39.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="parrilla" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.2s"
+                         data-poster="Images/PF_Churrasco_Brangus.webp"
+                         data-name="Churrasco Brangus"
+                         data-price="$66.000"
+                         data-papas="casco,cocida,francesa"
+                         data-variant-label="Término de cocción"
+                         data-variant-options='[{"label":"Término azul","price":66000},{"label":"Término medio","price":66000},{"label":"Término ¾","price":66000},{"label":"Bien asado","price":66000}]'
+                         data-con-ensalada="si"
+                         data-story="Corte de 300 gr acompañado de un mix de lechugas, tomates frescos, aderezo de la casa, crotones, parmesano y porción de papas rústicas o cascos.">
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/PF_Churrasco_Brangus.webp" alt="Churrasco Brangus" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Churrasco Brangus</h3>
+                            <p class="price">$66.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="parrilla" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.25s"
+                         data-model="Model/PF_Punta_Anca_Brangus.glb"
+                         data-poster="Images/PF_Punta_Anca_Brangus.webp"
+                         data-name="Punta de anca Brangus"
+                         data-price="$66.000"
+                         data-papas="casco,cocida,francesa"
+                         data-variant-label="Término de cocción"
+                         data-variant-options='[{"label":"Término azul","price":66000},{"label":"Término medio","price":66000},{"label":"Término ¾","price":66000},{"label":"Bien asado","price":66000}]'
+                         data-con-ensalada="si"
+                         data-story="Corte de 300 gr acompañado de un mix de lechugas, tomates frescos, aderezo de la casa, crotones, parmesano y porción de papas rústicas o cascos.">
+                        <span class="ar-badge">360° AR</span>
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/PF_Punta_Anca_Brangus.webp" alt="Punta de anca Brangus" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Punta de anca Brangus</h3>
+                            <p class="price">$66.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="parrilla" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.3s"
+                         data-poster="Images/PF_Baby_Beef_Brangus.webp"
+                         data-name="Baby Beef Brangus"
+                         data-price="$73.000"
+                         data-papas="casco,cocida,francesa"
+                         data-story="Corte de 300 gr acompañado de un mix de lechugas, tomates frescos, aderezo de la casa, crotones, parmesano y porción de papas rústicas o cascos.">
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/PF_Baby_Beef_Brangus.webp" alt="Baby Beef Brangus" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Baby Beef Brangus</h3>
+                            <p class="price">$73.000</p>
+                        </div>
+                    </div>
+
+                    <!-- ============ DE AUTOR (carta real) — 3 items ============ -->
+
+                    <div data-categoria="de-autor" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.05s"
+                         data-model="Model/PF_Chuleta_Muska.glb"
+                         data-poster="Images/PF_Chuleta_Muska.webp"
+                         data-name="Chuleta Muska"
+                         data-price="$34.000"
+                         data-papas="casco,cocida,francesa"
+                         data-con-ensalada="si"
+                         data-story="Chuleta valluna (carne de cerdo apanada), acompañada de mix de lechuga, tomates frescos, aderezo de la casa, crotones y parmesano con papas criollas o rústicas.">
+                        <span class="ar-badge">360° AR</span>
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/PF_Chuleta_Muska.webp" alt="Chuleta Muska" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Chuleta Muska</h3>
+                            <p class="price">$34.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="de-autor" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.1s"
+                         data-model="Model/P_Papas_Muska.glb"
+                         data-poster="Images/P_Papas_Muska.webp"
+                         data-name="Papas Muska"
+                         data-price="$34.000"
+                         data-papas="casco,francesa"
+                         data-story="Papas rústicas acompañadas de salsa de queso cheddar, tocineta ahumada, chicharrón en BBQ de la casa, sour cream y guacamole.">
+                        <span class="ar-badge">360° AR</span>
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/P_Papas_Muska.webp" alt="Papas Muska" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Papas Muska</h3>
+                            <p class="price">$34.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="de-autor" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.15s"
+                         data-model="Model/PF_Rack_Costilla.glb"
+                         data-poster="Images/PF_Rack_Costilla.webp"
+                         data-name="Rack costilla"
+                         data-price="$52.000"
+                         data-papas="casco,francesa"
+                         data-con-ensalada="si"
+                         data-story="Delicioso rack de costillas baby back de 500 gr en reducción de BBQ ansiado y especiado de la casa, acompañado de mix de lechuga, tomates frescos, aderezo de la casa, crotones y parmesano con papas criollas o rústicas.">
+                        <span class="ar-badge">360° AR</span>
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/PF_Rack_Costilla.webp" alt="Rack costilla" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Rack costilla</h3>
+                            <p class="price">$52.000</p>
+                        </div>
+                    </div>
+
+                    <!-- ============ TABLAS (carta real) — 2 items ============ -->
+
+                    <div data-categoria="tablas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.05s"
+                         data-poster="Images/PF_Tabla_Colombiana.webp"
+                         data-name="Colombiana"
+                         data-price="$49.000"
+                         data-papas="casco,cocida,francesa"
+                         data-story="Marranitas acompañadas de ceviche de chicharrón, chicharrón BBQ, papa criolla y arepitas fritas.">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/PF_Tabla_Colombiana.webp" alt="Colombiana" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Colombiana</h3>
+                            <p class="price">$49.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="tablas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.1s"
+                         data-model="Model/PF_Tabla_Americana.glb"
+                         data-poster="Images/PF_Tabla_Americana.webp"
+                         data-name="Americana"
+                         data-price="$50.000"
+                         data-papas="casco,cocida,francesa"
+                         data-story="Costillitas baby back bañadas en salsa BBQ de la casa, alitas en chilli dulce, papa rústica y mazorquitas con queso.">
+                        <span class="ar-badge">360° AR</span>
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/PF_Tabla_Americana.webp" alt="Americana" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Americana</h3>
+                            <p class="price">$50.000</p>
+                        </div>
+                    </div>
+
+                    <!-- ============ HAMBURGUESAS (carta real) — 3 items ============ -->
+
+                    <div data-categoria="hamburguesas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.05s"
+                         data-model="Model/PF_Hamburguesa_Clasica.glb"
+                         data-poster="Images/PF_Hamburguesa_Clasica.webp"
+                         data-name="Hamburguesa clásica"
+                         data-price="$32.000"
+                         data-papas="casco,cocida,francesa"
+                         data-story="Carne de res 150 gr, acompañada de queso mozzarella, crujiente tocineta ahumada, lechuga fresca, tomates y papas rústicas o criollas.">
+                        <span class="ar-badge">360° AR</span>
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/PF_Hamburguesa_Clasica.webp" alt="Hamburguesa clásica" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Hamburguesa clásica</h3>
+                            <p class="price">$32.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="hamburguesas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.1s"
+                         data-model="Model/PF_Hamburguesa_Muska.glb"
+                         data-poster="Images/PF_Hamburguesa_Muska.webp"
+                         data-name="Hamburguesa Muska"
+                         data-price="$33.000"
+                         data-papas="casco,cocida,francesa"
+                         data-story="Carne de res 150 gr, acompañada de queso asado, bañada en salsa de frutos rojos, tocineta ahumada, lechuga fresca, tomates y papas rústicas o criollas.">
+                        <span class="ar-badge">360° AR</span>
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/PF_Hamburguesa_Muska.webp" alt="Hamburguesa Muska" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Hamburguesa Muska</h3>
+                            <p class="price">$33.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="hamburguesas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.15s"
+                         data-poster="Images/PF_Hamburguesa_Argentina.webp"
+                         data-name="Hamburguesa Argentina"
+                         data-price="$34.000"
+                         data-papas="casco,cocida,francesa"
+                         data-story="Carne de res 150 gr acompañada de queso mozzarella, chorizo artesanal de tradición argentina bañado en chimichurri, tocineta ahumada, lechuga fresca y papas rústicas o criollas.">
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/PF_Hamburguesa_Argentina.webp" alt="Hamburguesa Argentina" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Hamburguesa Argentina</h3>
+                            <p class="price">$34.000</p>
+                        </div>
+                    </div>
+
+
+                    <!-- ============ ENSALADAS (carta real) — 2 items ============ -->
+
+                    <div data-categoria="ensaladas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.05s"
+                         data-poster="Images/E_Primavera.webp"
+                         data-name="Ensalada primavera"
+                         data-price="$27.000"
+                         data-story="Mezcla de vegetales (lechuga crespa, morada, batavia romana y rúgula) acompañada de dados de pollo, maicitos y queso campesino, y un inigualable aderezo de la casa.">
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/E_Primavera.webp" alt="Ensalada primavera" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Ensalada primavera</h3>
+                            <p class="price">$27.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="ensaladas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.1s"
+                         data-poster="Images/E_Cesar.webp"
+                         data-name="Ensalada César"
+                         data-price="$26.000"
+                         data-story="Mix de lechugas frescas acompañadas de tomates cherry, croutons (trozos de pan tostado) y ricos y crujientes trozos de pollo, bañada en aderezo a base de anchoas, aceite de oliva y parmesano.">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/E_Cesar.webp" alt="Ensalada César" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Ensalada César</h3>
+                            <p class="price">$26.000</p>
+                        </div>
+                    </div>
+
+
+                    <!-- ============ POSTRES DE LA CASA (carta real) — 2 items ============ -->
+
+                    <div data-categoria="postres" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.05s"
+                         data-poster="Images/OE_Brownie.webp"
+                         data-name="Brownie melcochudo"
+                         data-price="$9.000"
+                         data-story="Brownie de chocolate melcochudo de la casa, servido tibio.">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/OE_Brownie.webp" alt="Brownie melcochudo" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Brownie melcochudo</h3>
+                            <p class="price">$9.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="postres" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.1s"
+                         data-poster="Images/Torta_Chocolate.webp"
+                         data-name="Torta de Chocolate"
+                         data-price="$14.000"
+                         data-story="Torta de chocolate de la casa, intensa y húmeda, acompañada de helado.">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/Torta_Chocolate.webp" alt="Torta de Chocolate" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Torta de Chocolate</h3>
+                            <p class="price">$14.000</p>
+                        </div>
+                    </div>
+
+
+                    <!-- ============ GELATOS (carta real) — 11 sabores + litro ============ -->
+
+                    <div data-categoria="gelatos" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.05s"
+                         data-poster="Images/G_Straciatella.webp"
+                         data-name="Stracciatella"
+                         data-price="$8.000"
+                         data-story="Gelato clásico de vainilla con virutas de chocolate."
+                         data-variant-label="Elige el tamaño"
+                         data-variant-options='[{"label":"Sencillo","price":8000},{"label":"Doble","price":12000}]'>
+                        <!-- <span class="ar-badge">360°</span> -->
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/G_Straciatella.webp" alt="Stracciatella" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Stracciatella</h3>
+                            <p class="price">$8.000</p>
+                        </div>
+                    </div>
+                    
+                    <div data-categoria="gelatos" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.15s"
+                         data-poster="Images/G_Pistacho.webp"
+                         data-name="Pistacho primavera (helado premium)"
+                         data-price="$10.000"
+                         data-story="Helado premium de pistacho."
+                        data-variant-label="Elige el tamaño"
+                         data-variant-options='[{"label":"Sencillo","price":10000},{"label":"Doble","price":16000}]'>
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/G_Pistacho.webp" alt="Pistacho primavera (helado premium)" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Pistacho primavera (helado premium)</h3>
+                            <p class="price">$10.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="gelatos" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.2s"
+                        data-poster="Images/G_Angelo_Blue.webp"
+                        data-name="Angelo blue"
+                        data-price="$8.000"
+                        data-story="Gelato Angelo Blue de la casa."
+                        data-variant-label="Elige el tamaño"
+                        data-variant-options='[{"label":"Sencillo","price":8000},{"label":"Doble","price":12000}]'>
+                        <!-- <span class="ar-badge">360°</span> -->
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/G_Angelo_Blue.webp" alt="Angelo blue" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Angelo blue</h3>
+                            <p class="price">$8.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="gelatos" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.25s"
+                        data-poster="Images/G_Maracuya_Biscotto.webp"
+                        data-name="Maracuyá biscotto dark"
+                        data-price="$8.000"
+                        data-story="Gelato de maracuyá con biscotto oscuro."
+                        data-variant-label="Elige el tamaño"
+                        data-variant-options='[{"label":"Sencillo","price":8000},{"label":"Doble","price":12000}]'>
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/G_Maracuya_Biscotto.webp" alt="Maracuyá biscotto dark" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Maracuyá biscotto dark</h3>
+                            <p class="price">$8.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="gelatos" class="menu-card border-gold open-3d coming-soon animate__animated animate__fadeInUp"
+                        data-name="Cafe" data-price="$8.000" data-story="Gelato de cafe.">
+                        <span class="ar-badge">360° AR</span>
+                        <div class="coming-soon-placeholder"><i class="fa-solid fa-camera"></i><span>Muska Pink</span></div>
+                        <div class="model-menu-wrapper"><img class="menu-img" src="" alt="Gelato de Cafe" loading="lazy" decoding="async"></div>
+                        <div class="card-info"><h3>Gelato de Cafe</h3><p class="price">$8.000</p></div>
+                    </div>
+
+                    <div data-categoria="gelatos" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.35s"
+                        data-poster="Images/G_Vainilla.webp"
+                        data-name="Vainilla dietética"
+                        data-price="$8.000"
+                        data-story="Gelato de vainilla, versión dietética."
+                        data-variant-label="Elige el tamaño"
+                        data-variant-options='[{"label":"Sencillo","price":8000},{"label":"Doble","price":12000}]'>
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/G_Vainilla.webp" alt="Vainilla dietética" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Vainilla dietética</h3>
+                            <p class="price">$8.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="gelatos" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.4s"
+                        data-poster="Images/G_Vainilla.webp"
+                        data-name="Vainilla"
+                        data-price="$8.000"
+                        data-story="Gelato clásico de vainilla."
+                        data-variant-label="Elige el tamaño"
+                        data-variant-options='[{"label":"Sencillo","price":8000},{"label":"Doble","price":12000}]'>
+                        <!-- <span class="ar-badge">360°</span> -->
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/G_Vainilla.webp" alt="Vainilla" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Vainilla</h3>
+                            <p class="price">$8.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="gelatos" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.5s"
+                        data-poster="Images/G_Brownie.webp"
+                        data-name="Brownie"
+                        data-price="$8.000"
+                        data-story="Gelato sabor brownie de chocolate."
+                        data-variant-label="Elige el tamaño"
+                        data-variant-options='[{"label":"Sencillo","price":8000},{"label":"Doble","price":12000}]'>
+                        <!-- <span class="ar-badge">360°</span> -->
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/G_Brownie.webp" alt="Brownie" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Brownie</h3>
+                            <p class="price">$8.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="gelatos" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.55s"
+                        data-poster="Images/G_Yogurt_Amarena.webp"
+                        data-name="Yogurt con amarena"
+                        data-price="$8.000"
+                        data-story="Gelato de yogurt con salsa de amarena."
+                        data-variant-label="Elige el tamaño"
+                        data-variant-options='[{"label":"Sencillo","price":8000},{"label":"Doble","price":12000}]'>
+                        <!-- <span class="ar-badge">360°</span> -->
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/G_Yogurt_Amarena.webp" alt="Yogurt con amarena" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Yogurt con amarena</h3>
+                            <p class="price">$8.000</p>
+                        </div>
+                    </div>
+
+
+                    <div data-categoria="gelatos" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.6s"
+                         data-poster="Images/Litro_Gelatto.webp"
+                         data-name="Litro de gelato"
+                         data-price="$32.000"
+                         data-story="Un litro de gelato para llevar, en el sabor que elijas.">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/Litro_Gelatto.webp" alt="Litro de gelato" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Litro de gelato</h3>
+                            <p class="price">$32.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="gelatos" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        data-poster="Images/Litro_Gelato_Pistacho.webp" data-name="Litro de gelato pistacho" data-price="$40.000" data-story="Un litro de gelato de pistacho.">
+                        <div class="model-menu-wrapper"><img class="menu-img" src="Images/Litro_Gelato_Pistacho.webp" alt="Litro pistacho" loading="lazy" decoding="async"></div>
+                        <div class="card-info"><h3>Litro de gelato pistacho</h3><p class="price">$40.000</p></div>
+                    </div>
+
+                    <div data-categoria="gelatos" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        data-poster="Images/Litro_Gelato_Oreo.webp" data-name="Litro de gelato oreo" data-price="$40.000" data-story="Un litro de gelato de oreo.">
+                        <div class="model-menu-wrapper"><img class="menu-img" src="Images/Litro_Gelato_Oreo.webp" alt="Litro oreo" loading="lazy" decoding="async"></div>
+                        <div class="card-info"><h3>Litro de gelato oreo</h3><p class="price">$40.000</p></div>
+                    </div>
+
+
+                    <!-- ============ COPAS DE HELADO (carta real) — 6 items ============ -->
+
+                    <div data-categoria="copas-helado" class="menu-card border-gold open-3d coming-soon animate__animated animate__fadeInUp"
+                        style="animation-delay:0.05s"
+                        data-name="Pezzi di biscotto"
+                        data-price="$17.000"
+                        data-story="Gelato de vainilla mezclado con trozos de brownie melcochudo, con salsa de caramelo salado."
+                        data-salsa="si">
+                        <span class="ar-badge">360° AR</span>
+
+                        <div class="coming-soon-placeholder">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>Muska Pink</span>
+                        </div>
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="" alt="Pezzi di biscotto" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Pezzi di biscotto</h3>
+                            <p class="price">$17.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="copas-helado" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.1s"
+                        data-name="Torta al cioccolato"
+                        data-poster="Images/CH_Torta_Ciocolato.webp"
+                        data-price="$17.000"
+                        data-story="Gelato Stracciatella mezclado con trozos de torta de chocolate y salsa ganache o Baileys."
+                        data-salsa="si">
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/CH_Torta_Ciocolato.webp" alt="Torta al cioccolato" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Torta al cioccolato</h3>
+                            <p class="price">$17.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="copas-helado" class="menu-card border-gold open-3d coming-soon animate__animated animate__fadeInUp"
+                        style="animation-delay:0.15s"
+                        data-name="Frutti di bosco"
+                        data-price="$16.000"
+                        data-story="Gelato de yogurt con amarena, salsa de frutos rojos y crema chantilly."
+                        data-salsa="si">
+                        <span class="ar-badge">360° AR</span>
+
+                        <div class="coming-soon-placeholder">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>Muska Pink</span>
+                        </div>
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="" alt="Frutti di bosco" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Frutti di bosco</h3>
+                            <p class="price">$16.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="copas-helado" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.2s"
+                         data-poster="Images/G_Dietetico.webp"
+                         data-name="Dietético"
+                         data-price="$16.000"
+                         data-story="Gelato de vainilla dietético con trozos de kiwi."
+                         data-salsa="si">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/G_Dietetico.webp" alt="Dietético" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Dietético</h3>
+                            <p class="price">$16.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="copas-helado" class="menu-card border-gold open-3d coming-soon animate__animated animate__fadeInUp"
+                        style="animation-delay:0.25s"
+                        data-name="Gelato per bambini"
+                        data-price="$12.000"
+                        data-story="Gelato Angelo Blue con toppings de M&M's."
+                        data-salsa="si">
+                        <span class="ar-badge">360° AR</span>
+
+                        <div class="coming-soon-placeholder">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>Muska Pink</span>
+                        </div>
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="" alt="Gelato per bambini" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Gelato per bambini</h3>
+                            <p class="price">$12.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="copas-helado" class="menu-card border-gold open-3d coming-soon animate__animated animate__fadeInUp"
+                        style="animation-delay:0.3s"
+                        data-name="Pezzi di melone"
+                        data-price="$17.000"
+                        data-story="Gelato de maracuyá biscotto dark con trozos de melocotón y crema chantilly."
+                        data-salsa="si">
+                        <span class="ar-badge">360° AR</span>
+
+                        <div class="coming-soon-placeholder">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>Muska Pink</span>
+                        </div>
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="" alt="Pezzi di melone" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Pezzi di melone</h3>
+                            <p class="price">$17.000</p>
+                        </div>
+                    </div>
+
+                    <!-- ============ CREPES DULCES (carta real) — 3 items ============ -->
+
+                    <div data-categoria="crepes" class="menu-card border-gold open-3d coming-soon animate__animated animate__fadeInUp"
+                        style="animation-delay:0.05s"
+                        data-model="Model/dish.glb"
+                        data-name="Cioccolato de arequipe"
+                        data-price="$15.000"
+                        data-story="Crepe con gelato de chocolate o vainilla, arequipe y crema chantilly.">
+                        <span class="ar-badge">360° AR</span>
+
+                        <div class="coming-soon-placeholder">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>Muska Pink</span>
+                        </div>
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="" alt="Cioccolato de arequipe" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Cioccolato de arequipe</h3>
+                            <p class="price">$15.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="crepes" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.1s"
+                         data-poster="Images/CRP_Stracciatella.webp"
+                         data-name="Striacciatella"
+                         data-price="$18.000"
+                         data-story="Gelato Stracciatella mezclado con trozos de torta de chocolate y salsa ganache o Baileys.">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/CRP_Stracciatella.webp" alt="Striacciatella" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Striacciatella</h3>
+                            <p class="price">$18.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="crepes" class="menu-card border-gold open-3d coming-soon animate__animated animate__fadeInUp"
+                        style="animation-delay:0.15s"
+                        data-name="Caramelo Dimiloni"
+                        data-price="$16.000"
+                        data-story="Gelato de maracuyá biscotto dark con trozos de melocotón y crema chantilly.">
+                        <span class="ar-badge">360° AR</span>
+
+                        <div class="coming-soon-placeholder">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>Muska Pink</span>
+                        </div>
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="" alt="Caramelo Dimiloni" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Caramelo Dimiloni</h3>
+                            <p class="price">$16.000</p>
+                        </div>
+                    </div>
+
+
+                    <!-- ============ MINI WAFFLES (carta real) — 4 items ============ -->
+
+                    <div data-categoria="mini-wafles" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.05s"
+                         data-poster="Images/P_Miniwaffle_Bruti_Di_Bosco.webp"
+                         data-name="Miniwaffle bruti di bosco"
+                         data-price="$16.000"
+                         data-story="Frutos rojos con gelato de yogurt amarena y crema chantilly.">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/P_Miniwaffle_Bruti_Di_Bosco.webp" alt="Miniwaffle bruti di bosco" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Miniwaffle bruti di bosco</h3>
+                            <p class="price">$16.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="mini-wafles" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.1s"
+                        data-poster="Images/P_Miniwaffle_Semplice.webp"
+                        data-name="Miniwaffle semplice con il gelato"
+                        data-price="$16.000"
+                        data-story="Sencillo con gelato de nuestra carta y 1 salsa a elección (ganache, chocolate, caramelo salado, Baileys).">
+                        <!-- <span class="ar-badge">360°</span> -->
+
+                        <div class="coming-soon-placeholder">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>Muska Pink</span>
+                        </div>
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/P_Miniwaffle_Semplice.webp" alt="Miniwaffle semplice con il gelato" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Miniwaffle semplice con il gelato</h3>
+                            <p class="price">$16.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="mini-wafles" class="menu-card border-gold open-3d coming-soon animate__animated animate__fadeInUp"
+                        style="animation-delay:0.15s"
+                        data-name="Miniwaffle semplice con il gelato con pistacho"
+                        data-price="$16.000"
+                        data-story="Sencillo con gelato de pistacho.">
+                        <span class="ar-badge">360° AR</span>
+
+                        <div class="coming-soon-placeholder">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>Muska Pink</span>
+                        </div>
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="" alt="Miniwaffle semplice con il gelato con pistacho" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Miniwaffle semplice con il gelato con pistacho</h3>
+                            <p class="price">$16.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="mini-wafles" class="menu-card border-gold open-3d coming-soon animate__animated animate__fadeInUp"
+                        style="animation-delay:0.2s"
+                        data-name="Miniwaffle trozos di melone"
+                        data-price="$16.000"
+                        data-story="Trozos de melón, gelato de maracuyá biscotto dark y crema chantilly.">
+                        <span class="ar-badge">360° AR</span>
+
+                        <div class="coming-soon-placeholder">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>Muska Pink</span>
+                        </div>
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="" alt="Miniwaffle trozos di melone" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Miniwaffle trozos di melone</h3>
+                            <p class="price">$16.000</p>
+                        </div>
+                    </div>
+
+
+                    <!-- ============ BEBIDAS (carta real) — 20 items ============ -->
+
+                    <div data-categoria="bebidas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.05s"
+                        data-poster="Images/Botella_Agua.webp"
+                        data-name="Agua mineral"
+                        data-price="$6.000"
+                        data-story="Agua mineral.">
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/Botella_Agua.webp" alt="Agua mineral" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Agua mineral</h3>
+                            <p class="price">$6.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="bebidas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.1s"
+                        data-poster="Images/Coca_Normal.webp"
+                        data-name="Coca-Cola"
+                        data-price="$7.000"
+                        data-story="Coca-Cola.">
+   
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/Coca_Normal.webp" alt="Coca-Cola" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Coca-Cola</h3>
+                            <p class="price">$7.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="bebidas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.15s"
+                        data-poster="Images/Coca_Zero.webp"
+                        data-name="Coca-Cola Zero"
+                        data-price="$7.000"
+                        data-story="Coca-Cola Zero.">
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/Coca_Zero.webp" alt="Coca-Cola Zero" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Coca-Cola Zero</h3>
+                            <p class="price">$7.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="bebidas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.2s"
+                        data-poster="Images/Limonadas.webp"
+                        data-name="Limonadas naturales"
+                        data-price="$8.000"
+                        data-story="Elige entre limonada natural ($8.000) o limonada de coco ($12.000)."
+                        data-variant-label="Elige el sabor"
+                        data-variant-options='[{"label":"Natural","price":8000},{"label":"De coco","price":12000}]'
+                        data-hielo="si"
+                        data-extras-variante='{"Natural":["azucar"],"De coco":["coco"]}'>
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/Limonadas.webp" alt="Limonadas naturales" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Limonadas naturales</h3>
+                            <p class="price">$8.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="bebidas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.65s"
+                        data-poster="Images/Jugos_Naturales.webp"
+                        data-name="Jugos naturales"
+                        data-price="$9.000"
+                        data-story="Mango, fresa, mandarina, mango biche o mora."
+                        data-variant-label="Elige la presentación"
+                        data-variant-options='[{"label":"En agua","price":9000},{"label":"En leche","price":10000}]'
+                        data-hielo="si"
+                        data-sabores-variante='{"En agua":["Mango","Fresa","Mandarina","Mango biche","Mora"],"En leche":["Mango","Fresa","Mandarina","Mora"]}'>
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/Jugos_Naturales.webp" alt="Jugos naturales" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Jugos naturales</h3>
+                            <p class="price">$9.000</p>
+                        </div>
+                    </div>
+
+                    <!-- SODAS -->
+
+                    <div data-categoria="sodas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                    data-poster="Images/Soda_Michelada.webp" data-name="Soda michelada" data-price="$8.000" data-story="Soda con toque de michelada.">
+                        <div class="model-menu-wrapper"><img class="menu-img" src="Images/Soda_Michelada.webp" alt="Soda michelada" loading="lazy" decoding="async"></div>
+                        <div class="card-info"><h3>Soda michelada</h3><p class="price">$7.000</p></div>
+                    </div>
+
+                    <div data-categoria="sodas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        data-poster="Images/Soda_Cereza.webp" data-name="Soda de cereza" data-price="$10.000" data-story="Soda de cereza.">
+                        <div class="model-menu-wrapper"><img class="menu-img" src="Images/Soda_Cereza.webp" alt="Soda cereza" loading="lazy" decoding="async"></div>
+                        <div class="card-info"><h3>Soda de cereza</h3><p class="price">$10.000</p></div>
+                    </div>
+
+                    <div data-categoria="sodas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.4s"
+                         data-poster="Images/Soda_Jengibre.webp"
+                         data-name="Soda de jengibre"
+                         data-price="$10.000"
+                         data-story="Soda de jengibre."
+                         data-hielo="si">        
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/Soda_Jengibre.webp" alt="Soda de jengibre" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Soda de jengibre</h3>
+                            <p class="price">$10.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="sodas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.45s"
+                        data-poster="Images/Soda_Maracuya.webp"
+                        data-name="Soda de maracuyá"
+                        data-price="$10.000"
+                        data-story="Soda de maracuyá."
+                        data-hielo="si">
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/Soda_Maracuya.webp" alt="Soda de maracuyá" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Soda de maracuyá</h3>
+                            <p class="price">$10.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="sodas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.5s"
+                        data-poster="Images/Soda_FrutosRojos.webp"
+                        data-name="Soda frutos rojos"
+                        data-price="$10.000"
+                        data-story="Soda de frutos rojos."
+                        data-hielo="si">
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/Soda_FrutosRojos.webp" alt="Soda frutos rojos" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Soda frutos rojos</h3>
+                            <p class="price">$10.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="sodas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.55s"
+                         data-poster="Images/Soda_Tamarindo.webp"
+                         data-name="Soda tamarindo"
+                         data-price="$10.000"
+                         data-story="Soda de tamarindo."
+                         data-hielo="si">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/Soda_Tamarindo.webp" alt="Soda tamarindo" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Soda tamarindo</h3>
+                            <p class="price">$10.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="sodas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.6s"
+                         data-poster="Images/Soda_Liche.webp"
+                         data-name="Soda liche"
+                         data-price="$10.000"
+                         data-story="Soda de liche."
+                         data-hielo="si">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/Soda_Liche.webp" alt="Soda liche" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Soda liche</h3>
+                            <p class="price">$10.000</p>
+                        </div>
+                    </div>
+
+                    <!-- BEBIDAS CALIENTES -->
+                    <div data-categoria="bebidas-calientes" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                    data-poster="Images/Aromatica.webp" data-name="Aromática" data-price="$6.000" data-story="Aromática de frutas, caliente.">
+                        <div class="model-menu-wrapper"><img class="menu-img" src="Images/Aromatica.webp" alt="Aromática" loading="lazy" decoding="async"></div>
+                        <div class="card-info"><h3>Aromática</h3><p class="price">$6.000</p></div>
+                    </div>
+
+                    <div data-categoria="bebidas-calientes" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.85s"
+                         data-poster="Images/B_Cafe.webp"
+                         data-name="Café"
+                         data-price="$7.000"
+                         data-story="Experiencia café de origen Katíos, con método de filtrado.">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/B_Cafe.webp" alt="Café" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Café</h3>
+                            <p class="price">$7.000</p>
+                        </div>
+                    </div>
+
+                    <!-- ============ CÓCTELES (carta real) — 13 items ============ -->
+
+                    <div data-categoria="cocteles" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.05s"
+                         data-poster="Images/C_Coral.webp"
+                         data-name="Coral"
+                         data-price="$33.000"
+                         data-story="Bebida refrescante a base de ginebra, un cordial de eucalipto, zumo de limón mandarino recién exprimido, té de clitoria, papel de algas y tónica.">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/C_Coral.webp" alt="Coral" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Coral</h3>
+                            <p class="price">$33.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="cocteles" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.1s"
+                         data-poster="Images/C_Mezcalita.webp"
+                         data-name="Mezcalita"
+                         data-price="$33.000"
+                         data-story="Bebida refrescante con notas ahumadas a base de tequila y mezcal, zumo de limón recién exprimido, almíbar de tamarindo, Jäger Master y escarchado con tajín.">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/C_Mezcalita.webp" alt="Mezcalita" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Mezcalita</h3>
+                            <p class="price">$33.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="cocteles" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.15s"
+                         data-poster="Images/C_Viche_Mule.webp"
+                         data-name="Viche Mule"
+                         data-price="$28.000"
+                         data-story="Cóctel cítrico a base de viche, almíbar de romero limón, zumo de limón mandarino recién exprimido, con un top de ginger spicy.">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/C_Viche_Mule.webp" alt="Viche Mule" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Viche Mule</h3>
+                            <p class="price">$28.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="cocteles" class="menu-card border-gold open-3d coming-soon animate__animated animate__fadeInUp"
+                        style="animation-delay:0.2s"
+                        data-name="Affogato"
+                        data-price="$28.000"
+                        data-story="Cóctel postre acompañado de una porción de helado según tu preferencia, a base de Baileys, licor de café, arequipe, salsa de chocolate y un toque de ralladura de cáscara de limón.">
+                        <span class="ar-badge">360° AR</span>
+
+                        <div class="coming-soon-placeholder">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>Muska Pink</span>
+                        </div>
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="" alt="Affogato" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Affogato</h3>
+                            <p class="price">$28.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="cocteles" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.25s"
+                         data-poster="Images/C_Muska_Sour.webp"
+                         data-name="Muska Sour"
+                         data-price="$30.000"
+                         data-story="Cóctel dulce a base de whisky Jack Daniel's Honey, almíbar de jengibre, vino, miel, néctar de pera y zumo de limón.">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/C_Muska_Sour.webp" alt="Muska Sour" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Muska Sour</h3>
+                            <p class="price">$30.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="cocteles" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.3s"
+                         data-poster="Images/C_Muska_Pink.webp"
+                         data-name="Muska Pink"
+                         data-price="$30.000"
+                         data-story="Cóctel refrescante a base de ginebra pink, lichi, jugo de arándanos, amaretto, zumo de limón mandarino recién exprimido, zumo de lulo, almíbar de romero limón y néctar de pera.">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/C_Muska_Pink.webp" alt="Muska Pink" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Muska Pink</h3>
+                            <p class="price">$30.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="cocteles" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.35s"
+                         data-poster="Images/C_Tentacion.webp"
+                         data-name="Tentación"
+                         data-price="$28.000"
+                         data-story="Cóctel cítrico a base de viche, almíbar de mango, bitter de cardamomo, zumo de limón recién exprimido, amaretto y zumo de mandarina.">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/C_Tentacion.webp" alt="Tentación" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Tentación</h3>
+                            <p class="price">$28.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="cocteles" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.4s"
+                         data-poster="Images/C_French_75.webp"
+                         data-name="French 75"
+                         data-price="$30.000"
+                         data-story="Cóctel refrescante a base de Gin Gordon's, almíbar de jengibre, romero limón, zumo de limón mandarino recién exprimido, té de clitoria, miel y tónica Ocean.">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/C_French_75.webp" alt="French 75" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>French 75</h3>
+                            <p class="price">$30.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="cocteles" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.45s"
+                         data-poster="Images/C_Muska_Mimosa.webp"
+                         data-name="Muska Mimosa"
+                         data-price="$30.000"
+                         data-story="Cóctel cítrico ideal para compartir a base de vino tinto Lambrusco, ginebra, zumo de limón mandarino, cordial de eucalipto y clitoria.">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/C_Muska_Mimosa.webp" alt="Muska Mimosa" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Muska Mimosa</h3>
+                            <p class="price">$30.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="cocteles" class="menu-card border-gold open-3d coming-soon animate__animated animate__fadeInUp"
+                        style="animation-delay:0.5s"
+                        data-name="Una tarde en Muska"
+                        data-price="$33.000"
+                        data-story="Cóctel dulce a base de mezcal, tequila, pulpa de maracuyá, un cordial de zanahoria y maracuyá, Jägger Master, un cordial de eucalipto, toque picante y tajín.">
+                        <span class="ar-badge">360° AR</span>
+
+                        <div class="coming-soon-placeholder">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>Muska Pink</span>
+                        </div>
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="" alt="Una tarde en Muska" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Una tarde en Muska</h3>
+                            <p class="price">$33.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="cocteles" class="menu-card border-gold open-3d coming-soon animate__animated animate__fadeInUp"
+                        style="animation-delay:0.55s"
+                        data-name="Leidy Rose"
+                        data-price="$31.000"
+                        data-story="A base de helado de vainilla, vodka, licor de café y Bailey's con fresas frescas.">
+                        <span class="ar-badge">360° AR</span>
+
+                        <div class="coming-soon-placeholder">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>Muska Pink</span>
+                        </div>
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="" alt="Leidy Rose" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Leidy Rose</h3>
+                            <p class="price">$31.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="cocteles" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.6s"
+                         data-poster="Images/C_Gin_Bramble.webp"
+                         data-name="Gin Bramble"
+                         data-price="$28.000"
+                         data-story="Cóctel frutal a base de ginebra, zumo de limón mandarino, cordial de eucalipto y mermelada de uchuva.">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/C_Gin_Bramble.webp" alt="Gin Bramble" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Gin Bramble</h3>
+                            <p class="price">$28.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="cocteles" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                         style="animation-delay:0.65s"
+                         data-poster="Images/C_Milk_Shake.webp"
+                         data-name="Milk Shake"
+                         data-price="$28.000"
+                         data-story="Cóctel cremoso a base de helado de vainilla, licor de café, Baileys, mantequilla de maní, salsa de chocolate y chantilly.">
+                        <!-- <span class="ar-badge">360°</span> -->
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/C_Milk_Shake.webp" alt="Milk Shake" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Milk Shake</h3>
+                            <p class="price">$28.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="cocteles" class="menu-card border-gold open-3d coming-soon animate__animated animate__fadeInUp"
+                        data-name="Mojito" data-price="$23.500" data-story="Clásico mojito con hierbabuena fresca.">
+                        <span class="ar-badge">360° AR</span>
+                        <div class="coming-soon-placeholder"><i class="fa-solid fa-camera"></i><span>Muska Pink</span></div>
+                        <div class="model-menu-wrapper"><img class="menu-img" src="" alt="Mojito" loading="lazy" decoding="async"></div>
+                        <div class="card-info"><h3>Mojito</h3><p class="price">$23.500</p></div>
+                    </div>
+
+                    <div data-categoria="cocteles" class="menu-card border-gold open-3d coming-soon animate__animated animate__fadeInUp"
+                        data-name="Margarita" data-price="$35.000" data-story="Refrescante combinación de tequila, limón fresco y un toque de licor de naranja. ¡Lleva 2 margaritas por este precio!">
+                        <span class="ar-badge">360° AR</span>
+                        <div class="coming-soon-placeholder"><i class="fa-solid fa-camera"></i><span>Muska Pink</span></div>
+                        <div class="model-menu-wrapper"><img class="menu-img" src="" alt="Margarita" loading="lazy" decoding="async"></div>
+                        <div class="card-info"><h3>Margarita</h3><p class="price">$20.000</p></div>
+                    </div>
+
+                    <div data-categoria="cocteles" class="menu-card border-gold open-3d coming-soon animate__animated animate__fadeInUp"
+                        data-name="Carajillo" data-price="$20.000" data-story="Intenso carajillo frío con espresso artesanal.">
+                        <span class="ar-badge">360° AR</span>
+                        <div class="coming-soon-placeholder"><i class="fa-solid fa-camera"></i><span>Muska Pink</span></div>
+                        <div class="model-menu-wrapper"><img class="menu-img" src="" alt="Carajillo" loading="lazy" decoding="async"></div>
+                        <div class="card-info"><h3>Carajillo</h3><p class="price">$35.000</p></div>
+                    </div>
+
+
+                    <!-- ============ SANGRÍAS (carta real) — 3 items ============ -->
+
+                    <div data-categoria="sangrias" class="menu-card border-gold open-3d coming-soon animate__animated animate__fadeInUp"
+                        data-name="Descorche Botella" data-price="$80.000" data-story="Servicio de descorche por botella.">
+                        <span class="ar-badge">360° AR</span>
+                        <div class="coming-soon-placeholder"><i class="fa-solid fa-camera"></i><span>Muska Pink</span></div>
+                        <div class="model-menu-wrapper"><img class="menu-img" src="" alt="Descorche" loading="lazy" decoding="async"></div>
+                        <div class="card-info"><h3>Descorche Botella</h3><p class="price">$80.000</p></div>
+                    </div>
+
+                    <div data-categoria="sangrias" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.05s"
+                        data-poster="Images/Sangria_Tradicional.webp"
+                        data-name="Sangría tradicional"
+                        data-price="$85.000"
+                        data-story="Mix de frutas: manzana, uva y cereza. La jarra alcanza para 6 a 10 personas."
+                        data-variant-label="Elige el vino"
+                        data-variant-options='[{"label":"Rosada","price":85000},{"label":"Tinto","price":85000}]'
+                        data-copas="si">
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/Sangria_Tradicional.webp" alt="Sangría tradicional" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Sangría tradicional</h3>
+                            <p class="price">$85.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="sangrias" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.1s"
+                        data-poster="Images/Sangria_Lambrusco.webp"
+                        data-name="Sangría Lambrusco"
+                        data-price="$95.000"
+                        data-story="Mix de lychee, cereza y fresa. La jarra alcanza para 6 a 10 personas."
+                        data-variant-label="Elige el vino"
+                        data-variant-options='[{"label":"Rosado","price":95000},{"label":"Tinto","price":95000}]'
+                        data-copas="si">
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/Sangria_Lambrusco.webp" alt="Sangría Lambrusco" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Sangría Lambrusco</h3>
+                            <p class="price">$95.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="sangrias" data-ocasion="sangria" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"                        style="animation-delay:0.15s"
+                        data-poster="Images/Sangria_Blanco_Helado.webp"
+                        data-name="Sangría de vino blanco con helado"
+                        data-price="$110.000"
+                        data-story="Base de vino, vodka, cordial de eucalipto y sprite, con slide de manzana fresca, fresa y limón. Incluye 5 bolas de helado. La jarra alcanza para 6 a 10 personas."
+                        data-helado-sangria="si"
+                        data-copas="si">
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/Sangria_Blanco_Helado.webp" alt="Sangría de vino blanco con helado" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Sangría de vino blanco con helado</h3>
+                            <p class="price">$110.000</p>
+                        </div>
+                    </div>
+
+                    <!-- CERVEZAS -->
+                    <div data-categoria="cervezas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        data-poster="Images/Club_Colombia.webp" 
+                        data-name="Club Colombia" data-price="$11.000"
+                        data-story="Cerveza nacional, sola o con michelada."
+                        data-variant-label="¿Cómo la quieres?"
+                        data-variant-options='[{"label":"Sola","price":11000},{"label":"Con michelada","price":12000},{"label":"Con zumo de limón","price":12200}]'>
+                        <div class="model-menu-wrapper"><img class="menu-img" src="Images/Club_Colombia.webp" alt="Club Colombia" loading="lazy" decoding="async"></div>
+                        <div class="card-info"><h3>Club Colombia</h3><p class="price">$11.000</p></div>
+                    </div>
+
+                    <div data-categoria="cervezas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        data-poster="Images/Tres_Cordilleras.webp"
+                        data-name="Tres Cordilleras" data-price="$15.000"
+                        data-story="Cerveza nacional, sola o con michelada."
+                        data-variant-label="¿Cómo la quieres?"
+                        data-variant-options='[{"label":"Sola","price":15000},{"label":"Con michelada","price":16000},{"label":"Con zumo de limón","price":16200}]'>
+                        <div class="model-menu-wrapper"><img class="menu-img" src="Images/Tres_Cordilleras.webp" alt="Tres Cordilleras" loading="lazy" decoding="async"></div>
+                        <div class="card-info"><h3>Tres Cordilleras</h3><p class="price">$15.000</p></div>
+                    </div>
+
+                    <div data-categoria="cervezas" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        data-poster="Images/Corona.webp"    
+                        data-name="Corona" data-price="$14.000"
+                        data-story="Cerveza importada, sola o con michelada."
+                        data-variant-label="¿Cómo la quieres?"
+                        data-variant-options='[{"label":"Sola","price":14000},{"label":"Con michelada","price":15000},{"label":"Con zumo de limón","price":15200}]'>
+                        <div class="model-menu-wrapper"><img class="menu-img" src="Images/Corona.webp" alt="Corona" loading="lazy" decoding="async"></div>
+                        <div class="card-info"><h3>Corona</h3><p class="price">$14.000</p></div>
+                    </div>
+
+
+                    <!-- ============ LICORES NACIONALES (carta real) — 13 items ============ -->
+
+                    <div data-categoria="licores" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.05s"
+                        data-poster="Images/LN_Ron_caldas_375.webp"
+                        data-name="Media Ron Viejo de Caldas 375ml"
+                        data-price="$73.000"
+                        data-story="Presentación de 375 ml.">
+                        <!-- <span class="ar-badge">360°</span> -->
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/LN_Ron_caldas_375.webp" alt="Media Ron Viejo de Caldas 375ml" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Media Ron Viejo de Caldas 375ml</h3>
+                            <p class="price">$73.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="licores" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.1s"
+                        data-poster="Images/LN_Trago_Ron_Caldas.webp"
+                        data-name="Trago Ron Viejo de Caldas"
+                        data-price="$11.000"
+                        data-story="Trago individual.">
+                        <!-- <span class="ar-badge">360°</span> -->
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/LN_Trago_Ron_Caldas.webp" alt="Trago Ron Viejo de Caldas" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Trago Ron Viejo de Caldas</h3>
+                            <p class="price">$11.000</p>
+                        </div>
+                    </div>
+
+
+                    <div data-categoria="licores" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.2s"
+                        data-poster="Images/LN_Aguardiente_Anti_750.webp"
+                        data-name="Aguardiente Antioqueño Azul 750ml"
+                        data-price="$130.000"
+                        data-story="Presentación de 750 ml.">
+                        <!-- <span class="ar-badge">360°</span> -->
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/LN_Aguardiente_Anti_750.webp" alt="Aguardiente Antioqueño Azul 750ml" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Aguardiente Antioqueño Azul 750ml</h3>
+                            <p class="price">$130.000</p>
+                        </div>
+                    </div>
+                    
+                    <div data-categoria="licores" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        data-name="Trago de Aguardiente Antioqueño Azul" data-poster="Images/Trago_Aguardiente_Azul.webp" data-price="$10.000" data-story="Trago sencillo de Aguardiente Antioqueño Azul.">
+                        <div class="model-menu-wrapper"><img class="menu-img" src="Images/Trago_Aguardiente_Azul.webp" alt="Trago de Aguardiente Antioqueño Azul" loading="lazy" decoding="async"></div>
+                        <div class="card-info"><h3>Trago de Aguardiente Antioqueño Azul</h3><p class="price">$10.000</p></div>
+                    </div>
+
+                     <div data-categoria="licores" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.2s"
+                        data-poster="Images/LN_Aguardiente_Anti__Verde_750.webp"
+                        data-name="Aguardiente Antioqueño Verde 750ml"
+                        data-price="$130.000"
+                        data-story="Presentación de 750 ml.">
+                        <!-- <span class="ar-badge">360°</span> -->
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/LN_Aguardiente_Anti__Verde_750.webp" alt="Aguardiente Antioqueño Verde 750ml" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Aguardiente Antioqueño Verde 750ml</h3>
+                            <p class="price">$130.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="licores" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        data-name="Trago de Aguardiente Antioqueño Verde" data-poster="Images/Trago_Aguardiente_Verde.webp"
+                        data-price="$10.500" data-story="Trago sencillo de Aguardiente Antioqueño Verde.">
+                        <div class="model-menu-wrapper"><img class="menu-img" src="Images/Trago_Aguardiente_Verde.webp" alt="Trago de Aguardiente Antioqueño Verde" loading="lazy" decoding="async"></div>
+                        <div class="card-info"><h3>Trago de Aguardiente Antioqueño Verde</h3><p class="price">$10.500</p></div>
+                    </div>
+
+                    <div data-categoria="licores" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.2s"
+                        data-poster="Images/LN_Aguardiente_Anti__Rojo_375.webp"
+                        data-name="Aguardiente Antioqueño Rojo 375ml"
+                        data-price="$65.000"
+                        data-story="Presentación de 375 ml.">
+                        <!-- <span class="ar-badge">360°</span> -->
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/LN_Aguardiente_Anti__Rojo_375.webp" alt="Aguardiente Antioqueño Rojo 375ml" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Aguardiente Antioqueño Rojo 375ml</h3>
+                            <p class="price">$65.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="licores" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        data-name="Trago de Aguardiente Antioqueño Rojo" data-poster="Images/Trago_Aguardiente_Rojo.webp" data-price="$10.000" data-story="Trago sencillo de Aguardiente Antioqueño Rojo.">
+                        <div class="model-menu-wrapper"><img class="menu-img" src="Images/Trago_Aguardiente_Rojo.webp" alt="Trago de Aguardiente Antioqueño Rojo" loading="lazy" decoding="async"></div>
+                        <div class="card-info"><h3>Trago de Aguardiente Antioqueño Rojo</h3><p class="price">$10.000</p></div>
+                    </div>
+
+                    <div data-categoria="licores" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.2s"
+                        data-poster="Images/LN_Aguardiente_Anti_750.webp"
+                        data-name="Aguardiente Antioqueño Sin Azucar 375ml"
+                        data-price="$71.000"
+                        data-story="Presentación de 375 ml.">
+                        <!-- <span class="ar-badge">360°</span> -->
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/LN_Aguardiente_Anti_750.webp" alt="Aguardiente Antioqueño Sin Azucar 375ml" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Aguardiente Antioqueño Sin Azucar 375ml</h3>
+                            <p class="price">$71.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="licores" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.2s"
+                        data-poster="Images/LN_Aguardiente_Anti__Verde_375.webp"
+                        data-name="Aguardiente Antioqueño Verde 375ml"
+                        data-price="$69.000"
+                        data-story="Presentación de 750 ml.">
+                        <!-- <span class="ar-badge">360°</span> -->
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/LN_Aguardiente_Anti__Verde_375.webp" alt="Aguardiente Antioqueño Verde 375ml" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Aguardiente Antioqueño Verde 375ml</h3>
+                            <p class="price">$69.000</p>
+                        </div>
+                    </div>
+
+
+                    <div data-categoria="licores" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.2s"
+                        data-poster="Images/LN_Aguardiente_Manzanares_750.webp"
+                        data-name="Aguardiente Manzanares Amarillo 750ml"
+                        data-price="$112.000"
+                        data-story="Presentación de 750 ml.">
+                        <!-- <span class="ar-badge">360°</span> -->
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/LN_Aguardiente_Manzanares_750.webp" alt="Aguardiente Manzanares Amarillo 750ml" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Aguardiente Manzanares Amarillo 750ml</h3>
+                            <p class="price">$112.000</p>
+                        </div>
+                    </div>
+                    
+                    <div data-categoria="licores" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.2s"
+                        data-poster="Images/LN_Aguardiente_Manzanares_375.webp"
+                        data-name="Aguardiente Manzanares Amarillo 375ml"
+                        data-price="$63.000"
+                        data-story="Presentación de 375 ml.">
+                        <!-- <span class="ar-badge">360°</span> -->
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/LN_Aguardiente_Manzanares_375.webp" alt="Aguardiente Manzanares Amarillo 375ml" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Aguardiente Manzanares Amarillo 375ml</h3>
+                            <p class="price">$63.000</p>
+                        </div>
+                    </div>
+
+                    <div data-categoria="licores" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        style="animation-delay:0.15s"
+                        data-poster="Images/LN_Ron_Caldas_Tradicional.webp"
+                        data-name="Ron Viejo de Caldas Tradicional"
+                        data-price="$135.000"
+                        data-story="Botella tradicional.">
+                        <!-- <span class="ar-badge">360°</span> -->
+
+                        <div class="model-menu-wrapper">
+                            <img class="menu-img" src="Images/LN_Ron_Caldas_Tradicional.webp" alt="Ron Viejo de Caldas Tradicional" loading="lazy" decoding="async">
+                        </div>
+                        <div class="card-info">
+                            <h3>Ron Viejo de Caldas Tradicional</h3>
+                            <p class="price">$135.000</p>
+                        </div>
+                    </div>
+
+                    
+                    <div data-categoria="licores" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        data-poster="Images/Shot_Tequila.webp" data-name="Trago de tequila" data-price="$12.000" data-story="Trago sencillo de tequila.">
+                        <div class="model-menu-wrapper"><img class="menu-img" src="Images/Shot_Tequila.webp" alt="Trago de tequila" loading="lazy" decoding="async"></div>
+                        <div class="card-info"><h3>Trago de tequila</h3><p class="price">$12.000</p></div>
+                    </div>
+
+                    <div data-categoria="licores" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                    data-poster="Images/Trago_Whisky.webp" data-name="Trago de whisky" data-price="$12.000" data-story="Trago sencillo de whisky.">
+                        <div class="model-menu-wrapper"><img class="menu-img" src="Images/Trago_Whisky.webp" alt="Trago de whisky" loading="lazy" decoding="async"></div>
+                        <div class="card-info"><h3>Trago de whisky</h3><p class="price">$12.000</p></div>
+                    </div>
+
+                    <div data-categoria="licores" class="menu-card border-gold open-3d animate__animated animate__fadeInUp"
+                        data-poster="Images/Copa_Vino.webp" data-name="Copa de vino" data-price="$20.000" data-story="Copa de vino, fría o caliente."
+                        data-variant-label="¿Fría o caliente?"
+                        data-variant-options='[{"label":"Fría","price":20000},{"label":"Caliente","price":20000}]'>
+                        <div class="model-menu-wrapper"><img class="menu-img" src="Images/Copa_Vino.webp" alt="Copa de vino" loading="lazy" decoding="async"></div>
+                        <div class="card-info"><h3>Copa de vino</h3><p class="price">$20.000</p></div>
+                    </div>
+
+                    <div data-categoria="licores" class="menu-card border-gold open-3d coming-soon animate__animated animate__fadeInUp"
+                        data-name="Descorche Garrafa" data-price="$130.000" data-story="Servicio de Descorche de Garrafa.">
+                        <span class="ar-badge">360° AR</span>
+                        <div class="coming-soon-placeholder"><i class="fa-solid fa-camera"></i><span>Muska Pink</span></div>
+                        <div class="model-menu-wrapper"><img class="menu-img" src="" alt="Trago de whisky" loading="lazy" decoding="async"></div>
+                        <div class="card-info"><h3>Descorche Garrafa</h3><p class="price">$130.000</p></div>
+                    </div>
+          
+                </main>
+
+                <footer class="carta-footer">
+                    <h4>Importante</h4>
+                    <p>Todos nuestros precios están en COP e incluyen impuestos.</p>
+                    <p>Este establecimiento sugiere una propina correspondiente al 10% del valor de la cuenta, la cual podrá ser aceptada, rechazada o modificada por usted.</p>
+                    
+                    <hr class="footer-divider">
+
+                    <p class="carta-footer-creditos">Algunas imágenes de licores bajo licencia Creative Commons. Créditos disponibles a solicitud.</p>
+                    
+                    <hr class="footer-divider">
+
+                    <p class="carta-footer-dev">App desarrollada por MenuAR.</p>
+                    <p>&copy; 2026 Muska Pink. Todos los derechos reservados.</p>
+                </footer>
+
+
+                <div class="filter-empty" id="filterEmpty" style="display:none">
+                    <div class="filter-empty-icon"><i class="fa-solid fa-utensils"></i></div>
+                    <p>Aún no tenemos platos cargados en esta categoría.<br>¡Vuelve pronto!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ VISTA HOTSPOT ============ -->
+        <!-- <section class="view" id="view-hotspot">
+            <div class="hotspot-container">
+                <header class="hotspot-header">
+                    <h2>Hamburguesa Insignia</h2>
+                    <p>Toca cada punto para descubrir los ingredientes</p>
+                </header>
+                <div class="hotspot-stage">
+                    <img class="menu-img" src="Images/burguer.webp" alt="Hamburguesa" loading="lazy" decoding="async">
+                    <button class="hotspot-point" style="top:24%; left:50%;" data-info="info-pan">+</button>
+                    <button class="hotspot-point" style="top:65%; left:50%;" data-info="info-carne">+</button>
+                    <button class="hotspot-point" style="top:55%; left:50%;" data-info="info-queso">+</button>
+                    <button class="hotspot-point" style="top:39%; left:50%;" data-info="info-vegetales">+</button>
+                    <button class="hotspot-point" style="top:80%; left:50%;" data-info="info-salsa">+</button>
+                    <div class="hotspot-card" id="info-pan"><h4>Pan Brioche</h4><p>Pan artesanal horneado diariamente, suave y ligeramente dulce.</p></div>
+                    <div class="hotspot-card" id="info-carne"><h4>Carne Premium</h4><p>Carne de res 100% madurada en la casa, sellada al carbón.</p></div>
+                    <div class="hotspot-card" id="info-queso"><h4>Queso Cheddar</h4><p>Queso madurado, fundido al punto para una textura cremosa.</p></div>
+                    <div class="hotspot-card" id="info-vegetales"><h4>Vegetales Frescos</h4><p>Lechuga crocante, tomate y cebolla morada cortados a diario.</p></div>
+                    <div class="hotspot-card" id="info-salsa"><h4>Salsa de la Casa</h4><p>Receta secreta, ahumada y con un toque picante.</p></div>
+                </div>
+                <div class="qty-picker">
+                    <span class="qty-picker-label">Cantidad</span>
+                    <div class="qty-control">
+                        <button class="qty-btn" id="hotspotQtyMinus" type="button">−</button>
+                        <span class="qty-num" id="hotspotQtyNum">1</span>
+                        <button class="qty-btn" id="hotspotQtyPlus" type="button">+</button>
+                    </div>
+                </div>
+                <div class="dish-note-section hotspot-note-section">
+                    <label class="dish-note-label" for="hotspotNoteInput"><i class="fa-solid fa-pen"></i> Nota para cocina <span class="dish-note-opt">(opcional)</span></label>
+                    <textarea id="hotspotNoteInput" class="dish-note-input" placeholder="Ej: sin salsa, extra queso, sin vegetales…" maxlength="120" rows="2"></textarea>
+                </div>
+                <button class="order-btn-flat" id="orderFromHotspot">¡Lo quiero!</button>
+            </div>
+        </section> -->
+        <!-- ============ FIN VISTA HOTSPOT ============ -->
+
+    </div>
+
+    <!-- ============ MODAL 3D / AR ============ -->
+    <div class="modal-overlay" id="3dModal">
+        <div class="modal-content">
+            <button class="back-btn" id="closeModalBtn">Volver al menú</button>
+
+            <div class="ar-invite animate__animated animate__fadeIn">
+                <div class="ar-invite-left">
+                    <div class="ar-invite-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                </div>
+                <div class="ar-invite-right">
+                    <p><strong>¿Quieres verlo en tu mesa?</strong><br>Colócalo en tamaño real frente a ti antes de ordenar.</p>
+                    <button class="ar-launch-btn" id="arLaunchBtn">
+                        <span><i class="fa-solid fa-camera"></i></span> Abrir cámara AR
+                    </button>
+                </div>
+            </div>
+
+            <div class="model-stage animate__animated animate__zoomIn">
+                <img id="modalPosterImg" class="model-poster-fallback" alt="" style="display:none">
+                <model-viewer id="modelViewer"
+                    alt="Plato en 3D"
+                    auto-rotate camera-controls touch-action="none"
+                    ar ar-modes="webxr scene-viewer quick-look">
+                    <button slot="ar-button" id="nativeArBtn" class="ar-button-hidden"></button>
+                </model-viewer>
+
+                    <!-- Placeholder "Muy pronto" dentro del modal -->
+                <div class="model-stage-placeholder" id="modalComingSoon">
+                    <i class="fa-solid fa-camera"></i>
+                    <span>Muska Pink</span>
+                </div>
+
+                <button class="story-toggle" id="storyToggle"><i class="fa-solid fa-book-open"></i></button>
+                <div class="story-card" id="storyCard">
+                    <p class="dish-story"></p>
+                </div>
+            </div>
+
+            <h2 class="dish-title animate__animated animate__fadeInUp"></h2>
+            <p class="dish-price animate__animated animate__fadeInUp" style="animation-delay:0.1s"></p>
+
+            <!-- Selector de tamaño / presentación (solo aparece si el plato lo tiene) -->
+            <div class="variant-picker" id="variantPicker" style="display:none;">
+                <span class="variant-picker-label" id="variantPickerLabel">Elige una opción</span>
+                <div class="variant-options" id="variantOptions"></div>
+            </div>
+
+            <!-- Selector con/sin ensalada (solo aparece si el plato lo tiene) -->
+            <div class="ensalada-picker" id="ensaladaPicker" style="display:none;">
+                <span class="variant-picker-label">🥗 ¿Con ensalada?</span>
+                <div class="ensalada-options">
+                    <button type="button" class="ensalada-btn active" data-value="si">Con ensalada</button>
+                    <button type="button" class="ensalada-btn" data-value="no">Sin ensalada</button>
+                </div>
+            </div>
+
+            <div id="extraPickers">
+            <div class="variant-picker" id="papasPicker" style="display:none;">
+                <span class="variant-picker-label">🍟 ¿Qué tipo de papa?</span>
+                <div class="variant-options" id="papasOptions"></div>
+            </div>
+
+            <div class="variant-picker" id="saborJugoPicker" style="display:none;">
+                <span class="variant-picker-label">🍓 Elige el sabor</span>
+                <div class="variant-options" id="saborJugoOptions"></div>
+            </div>
+
+            <div class="variant-picker" id="hieloPicker" style="display:none;">
+                <span class="variant-picker-label">🧊 ¿Con hielo?</span>
+                <div class="variant-options" id="hieloOptions"></div>
+                <p class="hielo-aviso" id="hieloAviso" style="display:none;">
+                    ℹ️ Si lo pides sin hielo, la bebida se verá un poco reducida en el vaso.
+                </p>
+            </div>
+
+            <div class="variant-picker" id="azucarPicker" style="display:none;">
+                <span class="variant-picker-label">🍬 ¿Con azúcar?</span>
+                <div class="variant-options" id="azucarOptions"></div>
+            </div>
+
+            <div class="variant-picker" id="cocoPicker" style="display:none;">
+                <span class="variant-picker-label">🥥 ¿Coco rallado por encima?</span>
+                <div class="variant-options" id="cocoOptions"></div>
+            </div>
+
+            <div class="variant-picker" id="salsaPicker" style="display:none;">
+                <span class="variant-picker-label">🍫 ¿Qué salsa quieres?</span>
+                <div class="variant-options" id="salsaOptions"></div>
+            </div>
+
+            <div class="variant-picker" id="adicionesPicker" style="display:none;">
+                <span class="variant-picker-label">✨ ¿Quieres agregar algo más? <small style="font-weight:400;opacity:.75">(opcional · se aplican a cada unidad del pedido)</small></span>
+                <div class="adiciones-options" id="adicionesOptions"></div>
+            </div>
+
+            <div class="variant-picker" id="heladoSangriaPicker" style="display:none;">
+                <span class="variant-picker-label">🍨 Sabor del helado</span>
+                <p class="picker-aviso">Esta sangría incluye <strong>5 bolas de helado</strong> del mismo sabor.</p>
+                <div class="variant-options" id="heladoSangriaOptions"></div>
+            </div>
+
+            <div class="variant-picker" id="copasPicker" style="display:none;">
+                <span class="variant-picker-label">🥂 ¿Cuántas copas necesitan?</span>
+                <p class="picker-aviso">La jarra alcanza para <strong>6 a 10 personas</strong>.</p>
+                <div class="copas-stepper">
+                    <button type="button" class="copas-btn" id="copasMinus" aria-label="Menos copas">−</button>
+                    <div class="copas-display"><span id="copasNum">6</span><small id="copasLabel">copas</small></div>
+                    <button type="button" class="copas-btn" id="copasPlus" aria-label="Más copas">+</button>
+                </div>
+                <div class="copas-vasos" id="copasVasos"></div>
+                <div class="copas-hint">Máximo 10 copas</div>
+            </div>
+        </div>
+
+            <div class="qty-picker">
+                <span class="qty-picker-label" id="modalQtyLabel">Cantidad</span>
+                <div class="qty-control">
+                    <button class="qty-btn" id="modalQtyMinus" type="button">−</button>
+                    <span class="qty-num" id="modalQtyNum">1</span>
+                    <button class="qty-btn" id="modalQtyPlus" type="button">+</button>
+                </div>
+            </div>
+
+
+            <div class="modal-actions">
+                <button class="order-btn animate__animated animate__pulse animate__infinite animate__slow" id="orderFromModal">¡Lo quiero!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ MODAL CARRITO ============ -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal-content cart-content">
+            <button class="back-btn" id="closeCartBtn">Volver al menú</button>
+            <h2 class="cart-title">Tu pedido</h2>
+
+            <div class="cart-list" id="cartList"></div>
+
+            <!-- Extras rápidos (sin foto ni modelo 3D, se agregan directo aquí) -->
+            <div class="cart-extras" id="cartExtras">
+                <span class="cart-extras-label"><i class="fa-solid fa-plus"></i> ¿Quieres agregar algo más?</span>
+                <div class="cart-extras-list" id="cartExtrasList"></div>
+            </div>
+
+            <!-- Toggle "Para llevar" -->
+            <label class="llevar-toggle-row" id="llevarToggleRow">
+                <div class="llevar-toggle-text">
+                    <span class="llevar-toggle-title"><i class="fa-solid fa-box"></i> Es para llevar</span>
+                    <span class="llevar-toggle-sub">No se va a comer en el restaurante</span>
+                </div>
+                <span class="llevar-toggle-switch">
+                    <input type="checkbox" id="paraLlevarCheckbox">
+                    <span class="llevar-toggle-slider"></span>
+                </span>
+            </label>
+
+            <div class="cart-total-row">
+                <span class="cart-total-label">Total</span>
+                <span class="cart-total-value" id="cartTotal">$0</span>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-secondary" id="keepBrowsingBtn">Seguir viendo el menú</button>
+                <button class="order-btn" id="confirmCartBtn">Confirmar pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ MODAL MIS PEDIDOS ============ -->
+    <div class="modal-overlay" id="myOrdersModal">
+        <div class="modal-content myorders-content">
+            <button class="back-btn" id="closeMyOrdersBtn">Volver al menú</button>
+            <h2 class="cart-title">Mis pedidos</h2>
+            <p class="myorders-hint">Puedes editar un pedido mientras cocina no lo haya empezado a preparar.</p>
+            <div class="myorders-list" id="myOrdersList"></div>
+        </div>
+    </div>
+
+    <!-- ============ MODAL ÉXITO ============ -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content success-content">
+            <div class="success-icon animate__animated animate__bounceIn"><i class="fa-solid fa-circle-check"></i></div>
+            <h3 class="success-title animate__animated animate__fadeInUp">¡Pedido recibido!</h3>
+            <p class="animate__animated animate__fadeInUp" style="animation-delay:0.1s">Tu pedido ha sido enviado a cocina. En minutos comenzará la preparación.</p>
+            <div class="success-items" id="successItems"></div>
+            <button class="order-btn" id="successCloseBtn">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Sabor del helado (torta de chocolate) -->
+    <div class="modal-overlay" id="saborModal">
+        <div class="modal-content postre-modal-content">
+            <div class="postre-modal-header">
+                <div class="postre-emoji">🍨</div>
+                <h2 class="postre-title">¿De qué sabor el helado?</h2>
+                <p class="postre-sub">Elige la bola que acompaña tu torta</p>
+            </div>
+            <div class="sabor-opciones" id="saborOpciones"></div>
+            <button class="postre-saltar-btn" id="saborCancelarBtn" type="button">Cancelar</button>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+    <!-- model-viewer se carga bajo demanda desde script.js (cargarModelViewer) -->
+</body>
+</html>
